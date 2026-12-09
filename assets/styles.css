@@ -355,7 +355,7 @@ figure { margin: 0; }
 /* stan animowany (włączany skryptem) */
 .notes .service {
   opacity: 0;
-  transform: translate(18px, -46px) rotate(calc(var(--r) * 6 + 4deg)) scale(1.14);
+  transform: translate(0, -46px) rotate(calc(var(--r) * 6 + 4deg)) scale(1.08);
   box-shadow: 0 34px 48px -18px rgba(0,0,0,.35);
   transition: opacity .25s ease, transform .55s cubic-bezier(.3, 1.5, .55, 1), box-shadow .55s ease;
 }
@@ -387,3 +387,4 @@ figure { margin: 0; }
 .pin-on .service__no { margin-bottom: 14px; }
 .pin-on .service h3 { margin-bottom: 10px; }
 .pin-on .service p { font-size: 15px; line-height: 1.5; }
+html, body { overflow-x: clip; }
