@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OLGI – projektowanie opakowań i przygotowanie do druku</title>
+  <meta name="claude:search" content="Jednostronicowa strona firmowa OLGI – studia projektowania opakowań, DTP i prepressu dla producentów opakowań i firm FMCG. Czarno-biała, minimalistyczna, z żółtym akcentem i motywem narożników. Zawiera usługi, proces współpracy, zespół, ogłoszenia i formularz kontaktowy. Landing page, strona wizytówka B2B.">
   <meta name="description" content="Projektujemy opakowania gotowe do produkcji. Packaging design, DTP i prepress, weryfikacja techniczna plików i wsparcie wdrożenia – dla producentów opakowań i firm FMCG.">
   <link rel="canonical" href="https://olgi.pl/">
   <meta name="theme-color" content="#0d0d0d">
@@ -36,6 +37,7 @@
     "logo": "https://olgi.pl/favicon-32.png",
     "image": "https://olgi.pl/assets/img/og-olgi.png",
     "email": "kontakt@olgi.pl",
+    "telephone": "+48 784 529 721",
     "description": "Projektowanie opakowań, DTP i prepress, weryfikacja techniczna projektów i wsparcie wdrożenia opakowań.",
     "areaServed": "PL",
     "founder": { "@type": "Person", "name": "Marcin Majewski", "jobTitle": "CEO, specjalista DTP i projektant opakowań" },
@@ -72,12 +74,22 @@
     <div class="wrap">
       <div class="frame hero__frame">
         <span class="c c--tl"></span><span class="c c--tr"></span><span class="c c--bl"></span><span class="c c--br"></span>
-        <p class="eyebrow">Packaging design · DTP · Prepress</p>
-        <h1>Projektujemy opakowania <mark>gotowe do&nbsp;produkcji.</mark></h1>
-        <p class="hero__lead">Łączymy projektowanie graficzne z praktyczną znajomością druku. Opakowanie ma dobrze wyglądać na półce, ale najpierw musi bez problemów przejść przez prepress i maszynę drukarską. Pilnujemy obu rzeczy.</p>
-        <div class="hero__cta">
-          <a class="btn" href="#kontakt">Opisz swój projekt <span class="arr">→</span></a>
-          <a class="btn btn--ghost" href="#jak-pracujemy">Jak pracujemy</a>
+        <div class="hero__grid">
+          <div class="hero__text">
+            <p class="eyebrow">Packaging design · DTP · Prepress</p>
+            <h1>Projektujemy opakowania <mark>gotowe do&nbsp;produkcji.</mark></h1>
+            <p class="hero__lead">Łączymy projektowanie graficzne z praktyczną znajomością druku. Opakowanie ma dobrze wyglądać na półce, ale najpierw musi bez problemów przejść przez prepress i maszynę drukarską. Pilnujemy obu rzeczy.</p>
+            <div class="hero__cta">
+              <a class="btn" href="#kontakt">Opisz swój projekt <span class="arr">→</span></a>
+              <a class="btn btn--ghost" href="#jak-pracujemy">Jak pracujemy</a>
+            </div>
+          </div>
+          <figure class="hero__photo">
+          <picture>
+            <source type="image/webp" srcset="assets/img/marcin-wizytowka-640.webp 640w, assets/img/marcin-wizytowka-1100.webp 1100w" sizes="(max-width: 900px) 90vw, 420px">
+            <img src="assets/img/marcin-wizytowka-640.webp" alt="Marcin Majewski z wizytówką OLGI z hasłem „Projektujemy opakowania gotowe do produkcji”" width="640" height="960" fetchpriority="high" decoding="async">
+          </picture>
+          </figure>
         </div>
         <ul class="hero__facts">
           <li><strong>W DTP od 2017</strong>tyle lat założyciel OLGI przygotowuje projekty do produkcji w różnych technologiach druku</li>
@@ -144,7 +156,8 @@
   </section>
 
   <!-- USŁUGI -->
-  <section id="uslugi" class="bg-soft" aria-labelledby="uslugi-h">
+  <section id="uslugi" class="bg-soft services-pin" aria-labelledby="uslugi-h">
+    <div class="pin-stage">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Usługi</p>
@@ -183,6 +196,8 @@
           <p>Uczestniczymy w akceptacji na maszynie i sprawdzamy, czy wydruk zgadza się z zaakceptowanym projektem.</p>
         </article>
       </div>
+      <div class="pin-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
     </div>
   </section>
 
@@ -231,8 +246,8 @@
         <div class="frame team__photo">
           <span class="c c--tl"></span><span class="c c--tr"></span><span class="c c--bl"></span><span class="c c--br"></span>
           <picture>
-            <source type="image/webp" srcset="assets/img/marcin-majewski-640.webp 640w, assets/img/marcin-majewski-1100.webp 1100w" sizes="(max-width: 860px) 90vw, 440px">
-            <img src="assets/img/marcin-majewski-640.webp" alt="Marcin Majewski, założyciel OLGI" width="640" height="853" loading="lazy" decoding="async">
+            <source type="image/webp" srcset="assets/img/marcin-portret-640.webp 640w, assets/img/marcin-portret-1100.webp 1100w" sizes="(max-width: 860px) 90vw, 440px">
+            <img src="assets/img/marcin-portret-640.webp" alt="Marcin Majewski, założyciel OLGI, specjalista DTP i projektant opakowań" width="640" height="960" loading="lazy" decoding="async">
           </picture>
         </div>
         <div class="team__bio">
@@ -248,12 +263,11 @@
       </div>
 
       <div class="jobs" id="dolacz">
-        <div class="jobs__head">
-          <div>
+        <div class="jobs__list">
+          <div class="jobs__head">
             <p class="eyebrow">Dołącz do OLGI</p>
             <h2>Szukamy ludzi do&nbsp;współpracy.</h2>
           </div>
-        </div>
         <article class="job">
           <span class="job__type">Social media</span>
           <h3>Content Creator</h3>
@@ -266,6 +280,7 @@
           <p>Szukamy proaktywnej osoby z wyczuciem estetyki, która chce współtworzyć OLGI i projektować opakowania gotowe do produkcji.</p>
           <a class="btn btn--ghost" href="mailto:kontakt@olgi.pl?subject=Packaging%20Designer%20%E2%80%93%20zg%C5%82oszenie">Zgłoś się <span class="arr">→</span></a>
         </article>
+        </div>
       </div>
     </div>
   </section>
@@ -278,6 +293,7 @@
         <h2 id="kontakt-h">Porozmawiajmy o&nbsp;Twoim opakowaniu.</h2>
         <p class="contact__lead">Opisz krótko projekt: produkt, technologię druku, termin. Odezwiemy się z pytaniami albo propozycją wyceny.</p>
         <ul class="contact__direct">
+          <li><span>Telefon</span><a href="tel:+48784529721">+48 784 529 721</a></li>
           <li><span>E-mail</span><a href="mailto:kontakt@olgi.pl">kontakt@olgi.pl</a></li>
           <li><span>LinkedIn</span><a href="https://pl.linkedin.com/company/olgi-pl" target="_blank" rel="noopener">OLGI.pl</a></li>
           <li><span>Instagram</span><a href="https://www.instagram.com/olgi.pl" target="_blank" rel="noopener">@olgi.pl</a></li>
@@ -339,6 +355,7 @@
   <div class="wrap footer__in">
     <svg class="footer__logo" viewBox="0 0 1469 389" role="img" aria-label="OLGI"><use href="#logo"/></svg>
     <div class="footer__links">
+      <a href="tel:+48784529721">+48 784 529 721</a>
       <a href="mailto:kontakt@olgi.pl">kontakt@olgi.pl</a>
       <a href="https://pl.linkedin.com/company/olgi-pl" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.instagram.com/olgi.pl" target="_blank" rel="noopener">Instagram</a>
