@@ -18,6 +18,7 @@
   <meta property="og:image" content="https://olgi.pl/assets/img/og-olgi.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo OLGI w narożnikach na czarnym tle">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -32,16 +33,30 @@
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": "https://olgi.pl/#firma",
     "name": "OLGI",
     "url": "https://olgi.pl/",
-    "logo": "https://olgi.pl/favicon-32.png",
+    "logo": "https://olgi.pl/assets/img/logo-olgi-512.png",
     "image": "https://olgi.pl/assets/img/og-olgi.png",
     "email": "kontakt@olgi.pl",
     "telephone": "+48 784 529 721",
-    "description": "Projektowanie opakowań, DTP i prepress, weryfikacja techniczna projektów i wsparcie wdrożenia opakowań.",
-    "areaServed": "PL",
-    "founder": { "@type": "Person", "name": "Marcin Majewski", "jobTitle": "CEO, specjalista DTP i projektant opakowań" },
-    "sameAs": ["https://pl.linkedin.com/company/olgi-pl", "https://www.instagram.com/olgi.pl"]
+    "description": "Projektujemy opakowania gotowe do produkcji: packaging design, artwork i adaptacje, DTP i prepress, weryfikacja techniczna plików, dobór technologii druku i nadzór nad produkcją. Dla producentów opakowań i firm FMCG.",
+    "areaServed": { "@type": "Country", "name": "Polska" },
+    "knowsAbout": ["projektowanie opakowań", "packaging design", "DTP", "prepress", "przygotowanie plików do druku", "fleksografia", "artwork opakowań"],
+    "founder": { "@type": "Person", "name": "Marcin Majewski", "jobTitle": "CEO, specjalista DTP i projektant opakowań", "image": "https://olgi.pl/assets/img/marcin-portret-640.webp" },
+    "sameAs": ["https://pl.linkedin.com/company/olgi-pl", "https://www.instagram.com/olgi.pl"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Usługi OLGI",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Projektowanie opakowań" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Artwork i adaptacje opakowań" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "DTP i przygotowanie plików do druku" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Weryfikacja techniczna projektów opakowań" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dobór technologii druku i kontakt z drukarnią" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Nadzór nad produkcją opakowań" } }
+      ]
+    }
   }
   </script>
 </head>
@@ -361,11 +376,13 @@
       <a href="https://www.instagram.com/olgi.pl" target="_blank" rel="noopener">Instagram</a>
       <a href="polityka-prywatnosci.html">Polityka prywatności</a>
       <a href="polityka-prywatnosci.html#regulamin">Regulamin</a>
+      <button type="button" class="linklike" data-cookie-settings>Ustawienia cookies</button>
     </div>
     <span>© 2026 OLGI</span>
   </div>
 </footer>
 
+<script src="assets/consent.js" defer></script>
 <script src="assets/main.js" defer></script>
 </body>
 </html>

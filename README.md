@@ -1,53 +1,93 @@
 # olgi.pl
 
-Strona OLGI to statyczna strona typu one-page. Jest hostowana na GitHub Pages pod domeną **olgi.pl**.
+Strona OLGI to statyczna strona typu one-page. Jest hostowana na GitHub Pages pod domeną **olgi.pl**. DNS obsługuje nazwa.pl w trybie „Ręczna konfiguracja DNS”.
 
 ## Struktura
 
 ```
 index.html                 strona główna
-polityka-prywatnosci.html  polityka prywatności
+polityka-prywatnosci.html  polityka prywatności, regulamin, zgody marketingowe
 404.html                   strona błędu
 CNAME                      domena dla GitHub Pages (olgi.pl)
+robots.txt, sitemap.xml    SEO
 assets/styles.css          style
-assets/main.js             menu mobilne i wysyłka formularza
-assets/fonts/              Druk Wide Bold i Inter (fonty hostowane lokalnie, bez Google Fonts)
-assets/img/                zdjęcia i obrazek do udostępnień (og-olgi.png)
-assets/*.svg               logo, narożniki, logo z narożnikami (wersje wektorowe)
+assets/main.js             menu, formularz, przyklejane karteczki, zdarzenia analityczne
+assets/consent.js          baner zgód + PostHog (ładowany dopiero po zgodzie)
+assets/fonts/              Druk Wide Bold, Inter (fonty hostowane lokalnie)
+assets/img/                zdjęcia, logo 512 px (dla Google), obrazek do udostępnień
 ```
 
-## Do zrobienia przed publikacją
+## Klucze do wklejenia
 
-1. **Klucz Web3Forms.** Wejdź na https://web3forms.com, wpisz adres kontakt@olgi.pl i skopiuj klucz z maila. W `index.html` zamień `WEB3FORMS_ACCESS_KEY` na ten klucz.
-2. **Realizacje.** W `index.html`, w sekcji `#realizacje`, zamień trzy przykładowe kafelki na prawdziwe projekty. Wzór jest w komentarzu w tej sekcji. Zdjęcia zapisz w `assets/img/realizacje/` jako .webp, w pionie 4:5, około 800×1000 px.
-3. **Dane firmy.** Jeśli masz już nazwę działalności, adres i NIP, dopisz je w `polityka-prywatnosci.html` w punkcie 1.
-4. **Licencja Druk Wide.** To font komercyjny firmy Commercial Type. Używaj go na stronie tylko wtedy, gdy masz licencję webową.
+| Plik | Szukaj | Wklej |
+|---|---|---|
+| `index.html` | `WEB3FORMS_ACCESS_KEY` | klucz z web3forms.com, wygenerowany dla kontakt@olgi.pl |
+| `assets/consent.js` | `POSTHOG_PROJECT_KEY` | „Project API key” z PostHog, zaczyna się od `phc_` |
+
+Dopóki klucze nie są wklejone, formularz nie wysyła wiadomości, a analityka się nie uruchamia. Strona poza tym działa normalnie.
+
+## PostHog (analityka)
+
+1. Załóż konto na https://eu.posthog.com. Region musi być **EU**, bo kod łączy się z `eu.i.posthog.com`.
+2. Utwórz projekt „olgi.pl”. W Settings → Project skopiuj **Project API key** (`phc_…`).
+3. Wklej klucz do `assets/consent.js` i wgraj plik do repozytorium.
+4. W Settings → Project → **Authorized URLs** dodaj `https://olgi.pl` i `https://www.olgi.pl`.
+5. W Settings → Project → **Session replay** zostaw nagrywanie wyłączone. Kod też je wyłącza.
+6. Test: otwórz olgi.pl w oknie prywatnym, kliknij „Akceptuję” i sprawdź w PostHog → Activity, czy pojawiło się zdarzenie `$pageview`.
+
+Jak to działa: PostHog nie ładuje się, dopóki ktoś nie kliknie „Akceptuję”. Po kliknięciu „Odrzucam” nic nie jest wysyłane. Wybór można zmienić w stopce: „Ustawienia cookies”.
+
+### Zdarzenia, które wysyła strona
+
+| Zdarzenie | Kiedy | Dane |
+|---|---|---|
+| `$pageview`, `$pageleave` | wejście i wyjście ze strony | automatycznie |
+| `cta_click` | klik w przycisk prowadzący do kontaktu | `cta`, `location` |
+| `form_submitted` | formularz wysłany poprawnie | `client_type`, `has_company`, `has_phone` |
+| `form_validation_error` | próba wysłania z pustym wymaganym polem | `field` |
+| `form_send_error` | błąd wysyłki | – |
+| `email_click`, `phone_click` | klik w e-mail lub telefon | `location` |
+| `job_apply_click` | „Zgłoś się” przy ogłoszeniu | `role` |
+| `social_click` | LinkedIn lub Instagram | `network`, `location` |
+| `section_viewed` | sekcja pojawiła się na ekranie (raz na wizytę) | `section` |
+| `services_all_revealed` | ktoś doscrollował do 6. karteczki usług | – |
+
+Najważniejszy wskaźnik to `form_submitted`. W PostHog warto zbudować lejek: `$pageview` → `section_viewed` (kontakt) → `form_submitted`.
+
+## Google Search Console
+
+1. Wejdź na https://search.google.com/search-console, kliknij „Dodaj usługę” i wybierz **Domena**, nie „Prefiks URL”. Wpisz `olgi.pl`.
+2. Google poda rekord TXT w postaci `google-site-verification=…`.
+3. W nazwa.pl wejdź w olgi.pl → Ręczna konfiguracja DNS → „Dodaj kolejny rekord” i dodaj: nazwa `olgi.pl`, TTL `3600`, typ `TXT`, wartość `"google-site-verification=…"` (w cudzysłowie, jak rekord SPF). **Nie ruszaj pozostałych rekordów.** Kliknij ZATWIERDŹ.
+4. Wróć do Search Console i kliknij „Zweryfikuj”. Jeśli się nie uda, spróbuj ponownie za 30–60 minut.
+5. Po weryfikacji przejdź do **Mapy witryn** i dodaj `sitemap.xml`.
+6. W „Sprawdzanie adresu URL” wpisz `https://olgi.pl/` i kliknij „Poproś o zindeksowanie”.
 
 ## Publikacja na GitHub Pages
 
-1. Utwórz repozytorium, np. `olgi-www`, i wgraj do niego całą zawartość tego folderu (plik `index.html` w głównym katalogu).
-2. Wejdź w Settings → Pages → Source i wybierz `Deploy from a branch`, gałąź `main`, folder `/ (root)`.
-3. W polu Custom domain wpisz `olgi.pl` i zapisz. Plik `CNAME` już jest w repozytorium.
-4. Gdy DNS zacznie działać, zaznacz **Enforce HTTPS**. Certyfikat może pojawić się dopiero po kilku godzinach.
+Repozytorium ma Settings → Pages ustawione na `Deploy from a branch` / `main` / `/ (root)`, a w polu Custom domain wpisane `olgi.pl`. Każdy commit na `main` publikuje stronę w ciągu 1–2 minut.
 
-## DNS w nazwa.pl
+Po pierwszym uruchomieniu domeny:
+- W Settings → Pages zaznacz **Enforce HTTPS**, gdy opcja stanie się dostępna.
+- Zweryfikuj domenę na koncie, żeby nikt jej nie przejął: profil → Settings → Pages → Add a domain. GitHub poda rekord TXT do dodania w nazwa.pl.
 
-Najpierw **wyłącz obecne przekierowanie / przekierowanie ramkowe** z olgi.pl na majew.pl.
+## DNS w nazwa.pl (stan docelowy)
 
-Potem ustaw te rekordy:
+| Nazwa | Typ | Wartość |
+|---|---|---|
+| olgi.pl | A | 185.199.108.153 · 185.199.109.153 · 185.199.110.153 · 185.199.111.153 |
+| www.olgi.pl | CNAME | majew13.github.io |
+| *.olgi.pl | A | 85.128.128.104 |
+| olgi.pl | MX | 10 server336273.nazwa.pl |
+| olgi.pl | TXT | "v=spf1 mx a ~all" |
+| olgi.pl | TXT | 99c3f8c27c458fab1c00f48e63e8d10f2f168acbdf1b3fcef3ddb890357c65b |
+| _dmarc.olgi.pl | TXT | "v=DMARC1; p=none; rua=mailto:kontakt@olgi.pl" |
+| olgi.pl | CAA | certum.pl, letsencrypt.org (bez zmian) |
 
-| Typ   | Nazwa | Wartość               |
-|-------|-------|-----------------------|
-| A     | @     | 185.199.108.153       |
-| A     | @     | 185.199.109.153       |
-| A     | @     | 185.199.110.153       |
-| A     | @     | 185.199.111.153       |
-| CNAME | www   | TWOJLOGIN.github.io.  |
+**Rekord MX musi wskazywać na `server336273.nazwa.pl`.** Inaczej przestaje działać poczta kontakt@olgi.pl.
 
-Opcjonalnie możesz dodać rekordy AAAA dla `@`: 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153.
+## Wciąż do zrobienia
 
-**Nie zmieniaj** serwerów nazw (NS) ani rekordów **MX** i **TXT** dotyczących poczty. Inaczej przestanie działać kontakt@olgi.pl.
-
-Zmiany w DNS rozchodzą się zwykle w ciągu kilku godzin, maksymalnie do 48 h. Sprawdzisz je poleceniem `dig olgi.pl +short`.
-
-Po uruchomieniu przekieruj majew.pl na https://olgi.pl. Możesz to zrobić w WebWave albo w nazwa.pl jako przekierowanie 301, a nie ramkowe. Potem zgłoś olgi.pl w Google Search Console i dodaj mapę strony `https://olgi.pl/sitemap.xml`.
+- Realizacje: zamień 3 przykładowe kafelki w `#realizacje` na prawdziwe projekty (wzór jest w komentarzu w kodzie). Zdjęcia w formacie .webp, 4:5, około 800×1000 px.
+- Dane firmy (nazwa działalności, NIP) w polityce prywatności, gdy będą dostępne.
+- Licencja Druk Wide: font komercyjny (Commercial Type), wymaga licencji webowej.
