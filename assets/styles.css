@@ -620,3 +620,39 @@ div.cookie-pref { cursor: default; }
   .cookie-bar__btns .btn, .cookie-bar .cookie-bar__more { flex: 1 1 0; padding: 9px 6px; }
   .cookie-bar__prefs .cookie-bar__btns .btn { flex: 1 1 100%; }
 }
+
+/* ---------- Popup: podziękowanie po wysłaniu formularza ---------- */
+.thanks { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 20px; }
+.thanks[hidden] { display: none; }
+.thanks__backdrop { position: absolute; inset: 0; background: rgba(13,13,13,.72); opacity: 0; transition: opacity .3s ease; }
+.thanks__card {
+  position: relative; width: min(560px, 100%); max-height: calc(100vh - 40px); overflow-y: auto;
+  background: var(--paper); color: var(--ink);
+  padding: clamp(40px, 6vw, 60px) clamp(28px, 6vw, 56px) clamp(28px, 4vw, 36px);
+  border-radius: var(--radius); box-shadow: 0 30px 80px -20px rgba(0,0,0,.6);
+  opacity: 0; transform: translateY(24px) scale(.96);
+  transition: opacity .32s ease, transform .45s cubic-bezier(.2,.9,.25,1.15);
+  outline: none;
+}
+.thanks__card > .c { margin: 14px; }
+.thanks.is-open .thanks__backdrop { opacity: 1; }
+.thanks.is-open .thanks__card { opacity: 1; transform: none; }
+.thanks__x {
+  position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; display: grid; place-items: center;
+  background: var(--paper); border: 0; border-radius: 50%; color: var(--ink); cursor: pointer; z-index: 1; transition: background .15s;
+}
+.thanks__x svg { width: 20px; height: 20px; }
+.thanks__x:hover { background: var(--accent); }
+.thanks__x:focus-visible, .thanks__card a:focus-visible, .thanks__card .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.thanks .eyebrow { margin-bottom: 14px; }
+.thanks__title { font-family: "Druk Wide", sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.05; margin: 0 0 16px; }
+.thanks__txt { font-size: 16px; line-height: 1.6; margin: 0 0 28px; max-width: 40ch; }
+.thanks__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.thanks__btns .btn { padding: 13px 20px; font-size: 14px; }
+.thanks__social { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(--line); display: flex; gap: 18px; font-size: 12px; }
+.thanks__social a { color: #6b6b6b; text-decoration: underline; text-underline-offset: 3px; }
+.thanks__social a:hover { color: var(--ink); }
+html.thanks-open { overflow: hidden; }
+@media (max-width: 520px) { .thanks__btns .btn { flex: 1 1 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .thanks__backdrop, .thanks__card { transition: none; } }
+.thanks__btns .btn--accent:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }

@@ -54,6 +54,7 @@ function olgiEvent(e, p) { if (typeof window.olgiTrack === 'function') window.ol
           olgiEvent('form_submitted', { client_type: type ? type.value : 'nie wybrano', has_company: !!form.company.value, has_phone: !!form.phone.value });
           form.reset();
           setStatus('Dziękujemy! Wiadomość dotarła, odezwiemy się wkrótce.', 'ok');
+          if (window.olgiThanks) window.olgiThanks.open();
         } else {
           throw new Error(res.d && res.d.message);
         }
@@ -286,4 +287,78 @@ function olgiEvent(e, p) { if (typeof window.olgiTrack === 'function') window.ol
     window.addEventListener('resize', function () { track.scrollTo({ left: current() * track.clientWidth, behavior: 'instant' }); sync(); });
     sync();
   });
+})();
+
+// Formularz: możliwość odznaczenia wybranej opcji „Kim jesteś?”
+(function () {
+  var radios = document.querySelectorAll('#contact-form input[name="client_type"]');
+  Array.prototype.forEach.call(radios, function (r) {
+    var label = r.closest('label');
+    function remember() { r._was = r.checked; }
+    if (label) label.addEventListener('pointerdown', remember);
+    r.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Spacebar') remember(); });
+    r.addEventListener('click', function () {
+      if (r._was) { r.checked = false; r.dispatchEvent(new Event('change', { bubbles: true })); }
+      r._was = false;
+    });
+  });
+})();
+
+// Podziękowanie po wysłaniu formularza (popup)
+(function () {
+  var box = document.getElementById('thanks');
+  if (!box) return;
+  var card = box.querySelector('.thanks__card');
+  var lastFocus = null, closeTimer = null;
+
+  function focusables() {
+    return Array.prototype.filter.call(card.querySelectorAll('a[href], button'), function (el) { return el.offsetParent !== null; });
+  }
+  function onKey(e) {
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return;
+    var f = focusables(); if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  function open() {
+    clearTimeout(closeTimer);
+    lastFocus = document.activeElement;
+    box.hidden = false;
+    document.documentElement.classList.add('thanks-open');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('is-open'); }); });
+    card.focus({ preventScroll: true });
+    document.addEventListener('keydown', onKey);
+  }
+  function close(after) {
+    box.classList.remove('is-open');
+    document.removeEventListener('keydown', onKey);
+    document.documentElement.classList.remove('thanks-open');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    closeTimer = setTimeout(function () {
+      box.hidden = true;
+      if (typeof after === 'function') after();
+      else if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }, reduce ? 0 : 260);
+  }
+
+  box.addEventListener('click', function (e) {
+    if (e.target.closest('[data-thanks-close]')) { close(); return; }
+    var a = e.target.closest('[data-thanks]');
+    if (!a) return;
+    var where = a.getAttribute('data-thanks');
+    olgiEvent('thanks_popup_click', { target: where });
+    close(function () {
+      if (where === 'home') {
+        var logo = document.querySelector('.header__logo');
+        if (logo) logo.click(); else window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        var sec = document.getElementById('realizacje');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  window.olgiThanks = { open: open, close: close };
 })();
