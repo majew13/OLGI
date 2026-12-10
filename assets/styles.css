@@ -723,3 +723,8 @@ html.thanks-open { overflow: hidden; }
   .work-nav__count { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #7a766d; }
 }
 @media (min-width: 561px) { .work-nav { display: none; } }
+/* telefon: wspólne wiersze dla wszystkich kart – tabelki zaczynają się na tej samej wysokości */
+@media (max-width: 560px) {
+  .work { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; grid-template-rows: auto auto auto; column-gap: 14px; row-gap: 0; }
+  .work-item { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+}
