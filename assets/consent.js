@@ -1,8 +1,8 @@
 // OLGI – zgody na cookies + analityka PostHog (region EU).
 // PostHog ładuje się WYŁĄCZNIE po kliknięciu „Akceptuję”. Bez zgody nie ma żadnych żądań do PostHog.
 (function () {
-  // TODO: wklej "Project API key" z PostHog (Settings → Project → Project API key, zaczyna się od phc_)
-  var PH_KEY = 'POSTHOG_PROJECT_KEY';
+  // Project API key PostHog (projekt olgi.pl, region EU) – klucz publiczny z założenia
+  var PH_KEY = 'phc_Dab4uvdaw38YsdTpANnGEqNVc2AG9QVNEbyKkqLQLtvR';
   var PH_HOST = 'https://eu.i.posthog.com';
   var STORE = 'olgi_consent_v1';
   var started = false;
