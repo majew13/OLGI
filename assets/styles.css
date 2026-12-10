@@ -656,3 +656,47 @@ html.thanks-open { overflow: hidden; }
 @media (max-width: 520px) { .thanks__btns .btn { flex: 1 1 100%; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .thanks__backdrop, .thanks__card { transition: none; } }
 .thanks__btns .btn--accent:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* ---------- Realizacje: karteczka autorów na zdjęciu ---------- */
+.work-note {
+  --r: -2.2deg;
+  position: absolute; top: 22px; left: 18px; z-index: 3;
+  max-width: calc(100% - 36px);
+  background: var(--paper); color: var(--ink);
+  padding: 16px 16px 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 24px -12px rgba(0,0,0,.4);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(0, -26px) rotate(calc(var(--r) * 4 + 6deg)) scale(1.06);
+  transition: opacity .2s ease, transform .5s cubic-bezier(.3, 1.5, .55, 1);
+}
+[data-realizacja="2"] .work-note, [data-realizacja="4"] .work-note, [data-realizacja="6"] .work-note { --r: 1.8deg; }
+.work-note::before { /* taśma */
+  content: ""; position: absolute; top: -9px; left: 50%;
+  width: 58px; height: 18px; margin-left: -29px;
+  background: rgba(255, 213, 115, .85);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  opacity: 0; transform: rotate(-8deg) scaleX(.2);
+  transition: opacity .15s ease .25s, transform .25s cubic-bezier(.3,1.6,.5,1) .25s;
+}
+.work-note dl { margin: 0; display: grid; gap: 6px; }
+.work-note dl > div { display: grid; grid-template-columns: 52px auto; gap: 10px; align-items: baseline; }
+.work-note dt { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #7a766d; }
+.work-note dd { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.35; }
+.gallery:hover .work-note, .gallery:focus-within .work-note { opacity: 1; transform: rotate(var(--r)); }
+.gallery:hover .work-note::before, .gallery:focus-within .work-note::before { opacity: 1; transform: rotate(calc(var(--r) * -2 - 2deg)) scaleX(1); }
+/* ekrany dotykowe (bez najechania): karteczka widoczna od razu */
+@media (hover: none) {
+  .work-note { opacity: 1; transform: rotate(var(--r)); padding: 12px 12px 9px; }
+  .work-note::before { opacity: 1; transform: rotate(calc(var(--r) * -2 - 2deg)) scaleX(1); }
+  .work-note dd { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .work-note, .work-note::before { transition: opacity .15s ease; } }
+/* karteczka autorów – mniejsza, dane obok siebie */
+.work-note { top: 18px; left: 14px; max-width: calc(100% - 28px); padding: 11px 13px 9px; }
+.work-note::before { top: -7px; width: 44px; height: 14px; margin-left: -22px; }
+.work-note dl { display: flex; gap: 16px; }
+.work-note dl > div { display: block; }
+.work-note dt { font-size: 8.5px; margin-bottom: 2px; }
+.work-note dd { font-size: 11.5px; white-space: nowrap; }
+@media (hover: none) { .work-note { padding: 10px 12px 8px; } .work-note dd { font-size: 11px; } }

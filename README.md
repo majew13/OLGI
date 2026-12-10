@@ -96,6 +96,7 @@ Sekcja ma 6 miejsc: dwa rzędy po 3. Każde ma w `index.html` swój komentarz `<
    - każde zdjęcie = jedna linia `<img …>` w `gallery__track`; strzałki i kropki tworzą się same (1 zdjęcie = bez strzałek),
    - `alt` – krótki opis zdjęcia,
    - `<h3>` – nazwa projektu i opcjonalnie `<p class="work-item__sub">` z dopiskiem (oba w `<div class="work-item__head">`; dzięki temu tabelki w rzędzie zaczynają się na tej samej wysokości),
+   - karteczka autorów `<div class="work-note">` wewnątrz `<div class="gallery">` (pod zdjęciami) – wpisz Design i DTP (imię, pseudonim lub firma); pojawia się po najechaniu na zdjęcie, na telefonie jest widoczna od razu,
    - wartości w tabelce: Typ, Technologia, Zakres prac, Klient, Rodzaj klienta (np. Firma FMCG albo Producent opakowań).
 3. W pustych realizacjach tabelka zostaje z pustymi polami.
 4. **Dolny rząd (4–6) jest ukryty, dopóki te realizacje są puste.** Puste miejsce ma klasę `work-item--todo`; wypełniony blok (skopiowany z Realizacji 2) jej nie ma, więc pojawia się automatycznie.
