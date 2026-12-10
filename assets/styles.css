@@ -565,3 +565,38 @@ main p, main li, .cookie-bar__txt, .doc p, .doc li { text-align: left; }
 .work-item__head { padding-top: 16px; }
 .work-item__head h3 { margin-bottom: 4px; }
 .work-item .specs { margin-top: 12px; margin-bottom: clamp(40px, 5vw, 56px); align-self: start; }
+
+/* ---------- Baner zgód v2 (kategorie, równorzędne przyciski) ---------- */
+.cookie-bar { flex-direction: column; align-items: stretch; gap: 0; }
+.cookie-bar__main { display: flex; align-items: center; gap: 24px; }
+.cookie-bar__btns { align-items: center; }
+.btn--light { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.btn--light:hover { background: var(--accent); border-color: var(--accent); }
+.cookie-bar__more { font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 8px 4px; color: var(--paper); }
+.cookie-bar__prefs { border-top: 1px solid rgba(255,255,255,.15); margin-top: 18px; padding-top: 6px; }
+.cookie-bar__prefs[hidden] { display: none; }
+.cookie-pref { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); cursor: pointer; }
+div.cookie-pref { cursor: default; }
+.cookie-pref strong { display: block; font-size: 14px; color: var(--paper); margin-bottom: 2px; }
+.cookie-pref span { display: block; font-size: 13px; line-height: 1.5; color: #bdbdbd; }
+.cookie-pref__always { flex: 0 0 auto; font-size: 12px !important; color: var(--accent) !important; white-space: nowrap; }
+.cookie-pref__switch { appearance: none; -webkit-appearance: none; flex: 0 0 auto; width: 44px; height: 24px; border-radius: 12px; background: #4a4a4a; position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+.cookie-pref__switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--paper); transition: transform .15s; }
+.cookie-pref__switch:checked { background: var(--accent); }
+.cookie-pref__switch:checked::after { transform: translateX(20px); background: var(--ink); }
+.cookie-pref__switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cookie-bar__prefs .cookie-bar__btns { justify-content: flex-end; margin-top: 14px; }
+@media (max-width: 720px) {
+  .cookie-bar__main { flex-direction: column; align-items: stretch; gap: 16px; }
+  .cookie-bar__btns { flex-wrap: wrap; }
+  .cookie-bar__btns .btn { flex: 1 1 40%; }
+  .cookie-bar__more { flex: 1 1 100%; text-align: center; }
+  .cookie-bar { max-height: calc(100vh - 20px); overflow-y: auto; }
+}
+.doc-table { overflow-x: auto; margin: 8px 0 20px; }
+.doc-table table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; min-width: 560px; }
+.doc-table th, .doc-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.doc-table th { font-weight: 600; background: rgba(0,0,0,.04); }
+.cookie-bar .cookie-bar__more { text-decoration: none; color: var(--paper); }
+.cookie-bar .cookie-bar__more:hover, .cookie-bar .cookie-bar__more[aria-expanded="true"] { background: var(--paper); color: var(--ink); }
+@media (max-width: 720px) { .cookie-bar .cookie-bar__more { flex: 1 1 100%; } }

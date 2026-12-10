@@ -57,6 +57,12 @@
   <p>Podstawą prawną jest art. 6 ust. 1 lit. f RODO.</p>
   <h3>5. Wykonanie obowiązków prawnych</h3>
   <p>W&nbsp;zakresie, w&nbsp;jakim na Administratorze spoczywają obowiązki wynikające z&nbsp;przepisów prawa, podstawą jest art. 6 ust. 1 lit. c RODO.</p>
+  <h3>6. Analiza ruchu na Stronie</h3>
+  <p>W&nbsp;celu sprawdzania, które części Strony są odwiedzane, z&nbsp;jakich źródeł trafiają użytkownicy oraz czy wysyłany jest formularz kontaktowy – wyłącznie po wyrażeniu zgody na cookies analityczne (szczegóły w&nbsp;§ 8).</p>
+  <p>Podstawą prawną jest zgoda, tj. art. 6 ust. 1 lit. a&nbsp;RODO. Brak zgody nie ma wpływu na możliwość korzystania ze Strony.</p>
+  <h3>7. Zapewnienie działania i&nbsp;bezpieczeństwa Strony</h3>
+  <p>W&nbsp;celu wyświetlenia Strony, przesłania wiadomości z&nbsp;formularza oraz ochrony przed nadużyciami (np. spamem), co wiąże się z&nbsp;przetwarzaniem danych technicznych, takich jak adres IP, przez dostawców hostingu i&nbsp;obsługi formularza.</p>
+  <p>Podstawą prawną jest art. 6 ust. 1 lit. f&nbsp;RODO, tj. prawnie uzasadniony interes Administratora polegający na zapewnieniu prawidłowego i&nbsp;bezpiecznego działania Strony.</p>
 
   <h2>§ 4. Odbiorcy danych osobowych</h2>
   <p>Dane osobowe mogą być udostępniane podmiotom świadczącym usługi na rzecz Administratora, w&nbsp;szczególności dostawcom hostingu, poczty elektronicznej, platformy do tworzenia i&nbsp;obsługi strony internetowej, usług informatycznych oraz systemów obsługi klientów.</p>
@@ -69,6 +75,7 @@
   <p>Dane przekazane w&nbsp;ramach zapytania są przechowywane przez okres niezbędny do jego obsługi, a&nbsp;następnie przez okres uzasadniony ewentualną potrzebą ustalenia, dochodzenia lub obrony przed roszczeniami.</p>
   <p>Dane przetwarzane w&nbsp;związku z&nbsp;realizacją umowy są przechowywane przez czas jej wykonywania oraz przez okres wynikający z&nbsp;obowiązków prawnych i&nbsp;właściwych terminów przedawnienia roszczeń.</p>
   <p>Dane przetwarzane na podstawie zgody są wykorzystywane do czasu jej wycofania lub ustania celu przetwarzania, z&nbsp;zastrzeżeniem możliwości zachowania niezbędnych informacji w&nbsp;celu wykazania zgodności z&nbsp;prawem.</p>
+  <p>Dane analityczne zebrane za pomocą PostHog są przechowywane nie dłużej niż 12 miesięcy od ich zebrania. Informacja o&nbsp;wyborze dotyczącym cookies jest przechowywana w&nbsp;przeglądarce użytkownika przez 12 miesięcy.</p>
   <p>Szczegółowe okresy retencji Administrator określa zgodnie z&nbsp;rzeczywistymi celami i&nbsp;podstawami przetwarzania.</p>
 
   <h2>§ 6. Prawa osób, których dane dotyczą</h2>
@@ -86,12 +93,21 @@
   <p>Strona może wykorzystywać pliki cookies i&nbsp;podobne technologie, służące do przechowywania informacji na urządzeniu użytkownika lub uzyskiwania do nich dostępu.</p>
   <p>Cookies niezbędne mogą służyć zapewnieniu prawidłowego, bezpiecznego działania Strony.</p>
   <p>Jeżeli Strona korzysta z&nbsp;plików cookies analitycznych, reklamowych lub innych wymagających zgody, są one uruchamiane po uzyskaniu odpowiedniej zgody użytkownika.</p>
-  <p>Strona korzysta z&nbsp;narzędzia analitycznego PostHog (dane przechowywane na serwerach w&nbsp;Unii Europejskiej). Narzędzie uruchamia się wyłącznie po kliknięciu „Akceptuję” w&nbsp;okienku zgody. Służy do sprawdzania, które części Strony są odwiedzane, z&nbsp;jakich źródeł trafiają użytkownicy oraz czy wysyłany jest formularz kontaktowy. PostHog zapisuje na urządzeniu użytkownika pliki cookies i&nbsp;dane w&nbsp;pamięci przeglądarki o&nbsp;nazwach zaczynających się od „ph_”. Podstawą przetwarzania jest zgoda (art. 6 ust. 1 lit. a&nbsp;RODO). Strona nie nagrywa sesji użytkowników.</p>
-  <p>Strona zapisuje w&nbsp;pamięci przeglądarki informację o&nbsp;dokonanym wyborze (klucz „olgi_consent_v1”), aby nie wyświetlać okienka zgody przy każdej wizycie.</p>
-  <p>Zgodę można w&nbsp;każdej chwili zmienić lub wycofać, klikając „Ustawienia cookies” w&nbsp;stopce Strony. Wycofanie zgody nie wpływa na zgodność z&nbsp;prawem przetwarzania dokonanego przed jej wycofaniem.</p>
+  <p>Strona korzysta z&nbsp;narzędzia analitycznego PostHog (PostHog Inc., dane przechowywane na serwerach w&nbsp;Unii Europejskiej). Narzędzie uruchamia się wyłącznie po wyrażeniu zgody w&nbsp;okienku cookies („Akceptuję” albo włączenie kategorii „Analityczne” po kliknięciu „Dostosuj”). Bez zgody skrypt PostHog nie jest ładowany i&nbsp;żadne dane analityczne nie są zbierane. Narzędzie służy do sprawdzania, które części Strony są odwiedzane, z&nbsp;jakich źródeł trafiają użytkownicy oraz czy wysyłany jest formularz kontaktowy. Strona nie nagrywa sesji użytkowników. Podstawą prawną jest zgoda (art. 399 ustawy – Prawo komunikacji elektronicznej oraz art. 6 ust. 1 lit. a&nbsp;RODO).</p>
+  <p>Wykaz plików cookies i&nbsp;danych zapisywanych w&nbsp;przeglądarce:</p>
+  <div class="doc-table"><table>
+    <thead><tr><th>Nazwa</th><th>Kategoria</th><th>Cel</th><th>Okres przechowywania</th></tr></thead>
+    <tbody>
+      <tr><td>olgi_consent_v2 (pamięć przeglądarki)</td><td>Niezbędne</td><td>Zapamiętanie wyboru dotyczącego cookies</td><td>12 miesięcy, potem pytamy ponownie</td></tr>
+      <tr><td>ph_phc_…_posthog (cookie i&nbsp;pamięć przeglądarki)</td><td>Analityczne – tylko po zgodzie</td><td>Rozpoznanie kolejnych odwiedzin tego samego urządzenia (losowy identyfikator)</td><td>do 12 miesięcy lub do wycofania zgody</td></tr>
+      <tr><td>Pozostałe dane PostHog o&nbsp;nazwach zaczynających się od „ph_” lub „__ph” (pamięć przeglądarki)</td><td>Analityczne – tylko po zgodzie</td><td>Obsługa sesji i&nbsp;kolejki wysyłanych zdarzeń</td><td>do zamknięcia przeglądarki lub do wycofania zgody</td></tr>
+    </tbody>
+  </table></div>
+  <p>Strona nie używa cookies reklamowych ani narzędzi śledzących podmiotów trzecich (np. Google Analytics, Meta Pixel).</p>
+  <p>Zgodę można w&nbsp;każdej chwili zmienić lub wycofać, klikając „Ustawienia cookies” w&nbsp;stopce Strony. Po wycofaniu zgody dane PostHog są usuwane z&nbsp;przeglądarki, a&nbsp;analityka przestaje działać. Można też usunąć cookies w&nbsp;ustawieniach przeglądarki. Wycofanie zgody nie wpływa na zgodność z&nbsp;prawem przetwarzania dokonanego przed jej wycofaniem.</p>
 
   <h2>§ 9. Przekazywanie danych poza Europejski Obszar Gospodarczy</h2>
-  <p>Strona jest hostowana przez GitHub, Inc. z&nbsp;siedzibą w&nbsp;USA, a&nbsp;wiadomości z&nbsp;formularza kontaktowego przekazuje usługa Web3Forms. W&nbsp;związku z&nbsp;tym dane techniczne (np. adres IP) oraz treść formularza mogą być przekazywane poza Europejski Obszar Gospodarczy. Przekazanie odbywa się na podstawie mechanizmów przewidzianych w&nbsp;RODO, w&nbsp;szczególności standardowych klauzul umownych zatwierdzonych przez Komisję Europejską lub decyzji stwierdzającej odpowiedni stopień ochrony.</p>
+  <p>Strona jest hostowana przez GitHub, Inc. z&nbsp;siedzibą w&nbsp;USA, a&nbsp;wiadomości z&nbsp;formularza kontaktowego przekazuje usługa Web3Forms. Dane analityczne PostHog są przechowywane na serwerach w&nbsp;Unii Europejskiej, jednak PostHog Inc. ma siedzibę w&nbsp;USA i&nbsp;w&nbsp;ograniczonym zakresie (np. obsługa techniczna) może uzyskiwać do nich dostęp spoza Europejskiego Obszaru Gospodarczego. W&nbsp;związku z&nbsp;tym dane techniczne (np. adres IP) oraz treść formularza mogą być przekazywane poza Europejski Obszar Gospodarczy. Przekazanie odbywa się na podstawie mechanizmów przewidzianych w&nbsp;RODO, w&nbsp;szczególności standardowych klauzul umownych zatwierdzonych przez Komisję Europejską lub decyzji stwierdzającej odpowiedni stopień ochrony.</p>
 
   <h2>§ 10. Zautomatyzowane podejmowanie decyzji</h2>
   <p>Nie dotyczy.</p>

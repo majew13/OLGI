@@ -1,19 +1,34 @@
 // OLGI – zgody na cookies + analityka PostHog (region EU).
-// PostHog ładuje się WYŁĄCZNIE po kliknięciu „Akceptuję”. Bez zgody nie ma żadnych żądań do PostHog.
+// Zasady: bez zgody PostHog nie jest w ogóle ładowany (zero żądań, zero cookies).
+// Odrzucenie jest tak samo łatwe jak akceptacja, zgodę można zmienić w stopce („Ustawienia cookies”),
+// wycofanie zgody usuwa dane PostHog z przeglądarki i przeładowuje stronę, żeby skrypt na pewno przestał działać.
+// Wybór ważny 12 miesięcy, potem baner pojawia się ponownie.
 (function () {
   // Project API key PostHog (projekt olgi.pl, region EU) – klucz publiczny z założenia
   var PH_KEY = 'phc_Dab4uvdaw38YsdTpANnGEqNVc2AG9QVNEbyKkqLQLtvR';
   var PH_HOST = 'https://eu.i.posthog.com';
-  var STORE = 'olgi_consent_v1';
+  var STORE = 'olgi_consent_v2';
+  var OLD_STORES = ['olgi_consent_v1'];
+  var MAX_AGE_DAYS = 365;
   var started = false;
 
+  // ---------- zapis wyboru ----------
   function readChoice() {
-    try { var c = JSON.parse(localStorage.getItem(STORE)); return c && c.v ? c.v : null; } catch (e) { return null; }
+    try {
+      var c = JSON.parse(localStorage.getItem(STORE));
+      if (!c || typeof c.analytics !== 'boolean' || !c.t) return null;
+      if ((Date.now() - new Date(c.t).getTime()) / 864e5 > MAX_AGE_DAYS) return null;
+      return c;
+    } catch (e) { return null; }
   }
-  function saveChoice(v) {
-    try { localStorage.setItem(STORE, JSON.stringify({ v: v, t: new Date().toISOString() })); } catch (e) {}
+  function saveChoice(analytics) {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({ analytics: !!analytics, t: new Date().toISOString(), v: 2 }));
+      OLD_STORES.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {}
   }
 
+  // ---------- PostHog ----------
   function startPostHog() {
     if (started || PH_KEY.indexOf('phc_') !== 0) return;
     started = true;
@@ -25,6 +40,7 @@
       ui_host: 'https://eu.posthog.com',
       person_profiles: 'identified_only',
       persistence: 'localStorage+cookie',
+      cross_subdomain_cookie: false,
       capture_pageview: true,
       capture_pageleave: true,
       autocapture: true,
@@ -33,21 +49,36 @@
     });
   }
 
-  function clearPostHog() {
-    if (window.posthog && started) {
-      try { window.posthog.opt_out_capturing(); window.posthog.reset(); } catch (e) {}
-    }
+  // usuwa wszystko, co PostHog zapisał w przeglądarce (cookies ph_* / __ph_*, localStorage, sessionStorage)
+  function clearPostHogData() {
+    var isPh = function (k) { return k.indexOf('ph_') === 0 || k.indexOf('__ph') === 0; };
+    var host = location.hostname, bare = host.replace(/^www\./, '');
     document.cookie.split(';').forEach(function (c) {
       var name = c.split('=')[0].trim();
-      if (name.indexOf('ph_') === 0) {
-        document.cookie = name + '=; Max-Age=0; path=/';
-        document.cookie = name + '=; Max-Age=0; path=/; domain=.' + location.hostname.replace(/^www\./, '');
-      }
+      if (!isPh(name)) return;
+      [ '', '; domain=' + host, '; domain=.' + host, '; domain=.' + bare ].forEach(function (d) {
+        document.cookie = name + '=; Max-Age=0; path=/' + d;
+      });
     });
-    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('ph_') === 0) localStorage.removeItem(k); }); } catch (e) {}
+    [window.localStorage, window.sessionStorage].forEach(function (s) {
+      try { Object.keys(s).forEach(function (k) { if (isPh(k)) s.removeItem(k); }); } catch (e) {}
+    });
   }
 
-  // Wywołanie zdarzenia z innych skryptów: window.olgiTrack('nazwa', { ... })
+  function apply(analytics) {
+    saveChoice(analytics);
+    if (analytics) { startPostHog(); return; }
+    if (started) {
+      // PostHog już działał w tej karcie: zatrzymaj, wyczyść i przeładuj, żeby skrypt zniknął z pamięci
+      try { window.posthog.opt_out_capturing(); } catch (e) {}
+      clearPostHogData();
+      location.reload();
+      return;
+    }
+    clearPostHogData();
+  }
+
+  // Zdarzenia z innych skryptów: window.olgiTrack('nazwa', { ... }) – działa tylko po zgodzie
   window.olgiTrack = function (event, props) {
     if (started && window.posthog && window.posthog.capture) window.posthog.capture(event, props || {});
   };
@@ -61,44 +92,72 @@
     banner = document.createElement('div');
     banner.className = 'cookie-bar';
     banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-live', 'polite');
-    banner.setAttribute('aria-label', 'Zgoda na pliki cookies');
+    banner.setAttribute('aria-labelledby', 'cookie-bar-title');
     banner.innerHTML =
-      '<p class="cookie-bar__txt"><strong>Cookies analityczne.</strong> Za Twoją zgodą używamy PostHog (serwery w&nbsp;UE), żeby sprawdzać, ' +
-      'które części strony są przydatne. Bez zgody strona działa tak samo, a&nbsp;dane analityczne nie są zbierane. ' +
-      '<a&nbsp;href="' + policyHref() + '">Szczegóły w&nbsp;polityce prywatności</a>.</p>' +
-      '<div class="cookie-bar__btns">' +
-      '<button type="button" class="btn btn--accent" data-consent="granted">Akceptuję</button>' +
-      '<button type="button" class="btn btn--ghost-light" data-consent="denied">Odrzucam</button>' +
+      '<div class="cookie-bar__main">' +
+        '<p class="cookie-bar__txt"><strong id="cookie-bar-title">Pliki cookies.</strong> Za Twoją zgodą używamy narzędzia analitycznego z&nbsp;serwerami w&nbsp;Unii Europejskiej, ' +
+        'żeby sprawdzać, które części strony są przydatne. Bez zgody strona działa tak samo, a&nbsp;dane analityczne nie są zbierane. ' +
+        'Zgodę możesz zmienić w&nbsp;każdej chwili w&nbsp;stopce strony. ' +
+        '<a href="' + policyHref() + '">Szczegóły w&nbsp;polityce prywatności</a>.</p>' +
+        '<div class="cookie-bar__btns">' +
+          '<button type="button" class="btn btn--accent" data-consent="all">Akceptuję</button>' +
+          '<button type="button" class="btn btn--light" data-consent="none">Odrzucam</button>' +
+          '<button type="button" class="btn btn--ghost-light cookie-bar__more" data-consent="settings" aria-expanded="false" aria-controls="cookie-bar-prefs">Dostosuj</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cookie-bar__prefs" id="cookie-bar-prefs" hidden>' +
+        '<div class="cookie-pref">' +
+          '<div><strong>Niezbędne</strong><span>Zapamiętanie Twojego wyboru w&nbsp;sprawie cookies. Bez nich okienko pojawiałoby się przy każdej wizycie.</span></div>' +
+          '<span class="cookie-pref__always">Zawsze aktywne</span>' +
+        '</div>' +
+        '<label class="cookie-pref">' +
+          '<div><strong>Analityczne (PostHog)</strong><span>Anonimowe statystyki odwiedzin: które sekcje są oglądane, skąd trafiają odwiedzający, czy formularz został wysłany. Bez nagrywania sesji.</span></div>' +
+          '<input type="checkbox" class="cookie-pref__switch" data-pref="analytics">' +
+        '</label>' +
+        '<div class="cookie-bar__btns"><button type="button" class="btn btn--accent" data-consent="save">Zapisz wybór</button></div>' +
       '</div>';
     banner.addEventListener('click', function (e) {
       var b = e.target.closest('[data-consent]');
       if (!b) return;
       var v = b.getAttribute('data-consent');
-      saveChoice(v);
-      if (v === 'granted') startPostHog(); else clearPostHog();
+      if (v === 'settings') { togglePrefs(); return; }
+      var analytics = v === 'all' ? true : v === 'none' ? false : banner.querySelector('[data-pref="analytics"]').checked;
       hide();
+      apply(analytics);
     });
     document.body.appendChild(banner);
   }
-  function show() {
+  function togglePrefs(force) {
+    var prefs = banner.querySelector('.cookie-bar__prefs');
+    var open = typeof force === 'boolean' ? force : prefs.hidden;
+    prefs.hidden = !open;
+    banner.classList.toggle('cookie-bar--prefs', open);
+    banner.querySelector('.cookie-bar__more').setAttribute('aria-expanded', String(open));
+  }
+  function show(withPrefs) {
     if (!banner) buildBanner();
+    var c = readChoice();
+    banner.querySelector('[data-pref="analytics"]').checked = !!(c && c.analytics);
+    togglePrefs(!!withPrefs);
     banner.hidden = false;
-    var first = banner.querySelector('button');
+    var first = banner.querySelector(withPrefs ? '.cookie-pref__switch' : 'button');
     if (first) first.focus({ preventScroll: true });
   }
   function hide() { if (banner) banner.hidden = true; }
 
-  // link „Ustawienia cookies” w stopce
+  // „Ustawienia cookies” w stopce – otwiera od razu szczegółowe ustawienia z aktualnym wyborem
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-cookie-settings]');
-    if (t) { e.preventDefault(); show(); }
+    if (t) { e.preventDefault(); show(true); }
   });
 
   function init() {
-    var choice = readChoice();
-    if (choice === 'granted') startPostHog();
-    else if (choice !== 'denied') show();
+    var c = readChoice();
+    if (c && c.analytics) startPostHog();
+    else {
+      clearPostHogData(); // brak zgody = żadnych pozostałości po PostHog
+      if (!c) show(false);
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
