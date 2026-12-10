@@ -21,7 +21,7 @@ assets/img/                zdjęcia, logo 512 px (dla Google), obrazek do udost�
 
 | Plik | Szukaj | Wklej |
 |---|---|---|
-| `index.html` | `WEB3FORMS_ACCESS_KEY` | klucz z web3forms.com, wygenerowany dla kontakt@olgi.pl |
+| `index.html` | `access_key` (Web3Forms) | ✅ wstawiony (konto kontakt@olgi.pl) |
 | `assets/consent.js` | `PH_KEY` | ✅ wstawiony (projekt olgi.pl, EU) |
 
 Dopóki klucze nie są wklejone, formularz nie wysyła wiadomości, a analityka się nie uruchamia. Strona poza tym działa normalnie.
