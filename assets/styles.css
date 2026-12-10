@@ -600,3 +600,23 @@ div.cookie-pref { cursor: default; }
 .cookie-bar .cookie-bar__more { text-decoration: none; color: var(--paper); }
 .cookie-bar .cookie-bar__more:hover, .cookie-bar .cookie-bar__more[aria-expanded="true"] { background: var(--paper); color: var(--ink); }
 @media (max-width: 720px) { .cookie-bar .cookie-bar__more { flex: 1 1 100%; } }
+/* baner – wersja kompaktowa */
+.cookie-bar { padding: 14px 18px; max-width: 900px; }
+.cookie-bar__main { gap: 18px; }
+.cookie-bar__txt { font-size: 13px; line-height: 1.5; }
+.cookie-bar__extra[hidden] { display: none; }
+.cookie-bar__readmore { background: none; border: 0; padding: 0; font: inherit; color: var(--paper); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cookie-bar__readmore[hidden] { display: none; }
+.cookie-bar__readmore:hover { color: var(--accent); }
+.cookie-bar .btn { padding: 9px 16px; font-size: 13px; min-width: 0; }
+.cookie-bar__btns { gap: 8px; }
+.cookie-bar__prefs { margin-top: 12px; }
+.cookie-pref { padding: 9px 0; }
+.cookie-pref span { font-size: 12px; }
+@media (max-width: 720px) {
+  .cookie-bar { padding: 14px; left: 8px; right: 8px; bottom: 8px; }
+  .cookie-bar__main { gap: 12px; }
+  .cookie-bar__btns { flex-wrap: nowrap; }
+  .cookie-bar__btns .btn, .cookie-bar .cookie-bar__more { flex: 1 1 0; padding: 9px 6px; }
+  .cookie-bar__prefs .cookie-bar__btns .btn { flex: 1 1 100%; }
+}

@@ -95,10 +95,13 @@
     banner.setAttribute('aria-labelledby', 'cookie-bar-title');
     banner.innerHTML =
       '<div class="cookie-bar__main">' +
-        '<p class="cookie-bar__txt"><strong id="cookie-bar-title">Pliki cookies.</strong> Za Twoją zgodą używamy narzędzia analitycznego z&nbsp;serwerami w&nbsp;Unii Europejskiej, ' +
-        'żeby sprawdzać, które części strony są przydatne. Bez zgody strona działa tak samo, a&nbsp;dane analityczne nie są zbierane. ' +
+        '<p class="cookie-bar__txt"><strong id="cookie-bar-title">Pliki cookies.</strong> Za Twoją zgodą używamy cookies analitycznych, ' +
+        'żeby sprawdzać, które części strony są przydatne. ' +
+        '<span class="cookie-bar__extra" id="cookie-bar-extra" hidden>Narzędzie analityczne ma serwery w&nbsp;Unii Europejskiej. ' +
+        'Bez zgody strona działa tak samo, a&nbsp;dane analityczne nie są zbierane. ' +
         'Zgodę możesz zmienić w&nbsp;każdej chwili w&nbsp;stopce strony. ' +
-        '<a href="' + policyHref() + '">Szczegóły w&nbsp;polityce prywatności</a>.</p>' +
+        '<a href="' + policyHref() + '">Szczegóły w&nbsp;polityce prywatności</a>.</span>' +
+        '<button type="button" class="cookie-bar__readmore" aria-expanded="false" aria-controls="cookie-bar-extra">więcej…</button></p>' +
         '<div class="cookie-bar__btns">' +
           '<button type="button" class="btn btn--accent" data-consent="all">Akceptuję</button>' +
           '<button type="button" class="btn btn--light" data-consent="none">Odrzucam</button>' +
@@ -117,6 +120,12 @@
         '<div class="cookie-bar__btns"><button type="button" class="btn btn--accent" data-consent="save">Zapisz wybór</button></div>' +
       '</div>';
     banner.addEventListener('click', function (e) {
+      var rm = e.target.closest('.cookie-bar__readmore');
+      if (rm) {
+        banner.querySelector('.cookie-bar__extra').hidden = false;
+        rm.hidden = true; rm.setAttribute('aria-expanded', 'true');
+        return;
+      }
       var b = e.target.closest('[data-consent]');
       if (!b) return;
       var v = b.getAttribute('data-consent');
