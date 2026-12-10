@@ -86,8 +86,24 @@ Po pierwszym uruchomieniu domeny:
 
 **Rekord MX musi wskazywać na `server336273.nazwa.pl`.** Inaczej przestaje działać poczta kontakt@olgi.pl.
 
+## Realizacje: jak dodać projekt
+
+Sekcja ma 6 miejsc: dwa rzędy po 3. Każde ma w `index.html` swój komentarz `<!-- ===== REALIZACJA n ===== -->`.
+
+1. **Zdjęcia** wrzuć do `assets/img/realizacje/<numer>/` i nazwij kolejno `1.webp`, `2.webp`, `3.webp`… Najlepiej w pionie 4:5, około 1000×1250 px. Mogą też być `.jpg`.
+2. **W `index.html`** skopiuj blok Realizacji 2 (wypełniony wzór) w miejsce wybranego placeholdera i zmień:
+   - numer w `data-realizacja="…"` i ścieżki zdjęć,
+   - każde zdjęcie = jedna linia `<img …>` w `gallery__track`; strzałki i kropki tworzą się same (1 zdjęcie = bez strzałek),
+   - `alt` – krótki opis zdjęcia,
+   - `<h3>` – nazwa projektu i opcjonalnie `<p class="work-item__sub">` z dopiskiem (oba w `<div class="work-item__head">`; dzięki temu tabelki w rzędzie zaczynają się na tej samej wysokości),
+   - wartości w tabelce: Typ, Technologia, Zakres prac, Klient, Rodzaj klienta (np. Firma FMCG albo Producent opakowań).
+3. W pustych realizacjach tabelka zostaje z pustymi polami.
+4. **Dolny rząd (4–6) jest ukryty, dopóki te realizacje są puste.** Puste miejsce ma klasę `work-item--todo`; wypełniony blok (skopiowany z Realizacji 2) jej nie ma, więc pojawia się automatycznie.
+
+Jeśli zdjęcie ma inne proporcje niż 4:5 i kadr ucina produkt, dodaj do `<img>` atrybut `style="object-position: center 12%"` (mniejsza liczba = kadr wyżej). 
+
 ## Wciąż do zrobienia
 
-- Realizacje: zamień 3 przykładowe kafelki w `#realizacje` na prawdziwe projekty (wzór jest w komentarzu w kodzie). Zdjęcia w formacie .webp, 4:5, około 800×1000 px.
+- Realizacje: uzupełnić projekty 3–6 (instrukcja wyżej).
 - Dane firmy (nazwa działalności, NIP) w polityce prywatności, gdy będą dostępne.
 - Licencja Druk Wide: font komercyjny (Commercial Type), wymaga licencji webowej.

@@ -412,3 +412,156 @@ html, body { overflow-x: clip; }
 }
 .linklike { background: none; border: 0; padding: 0; font: inherit; color: #d6d6d6; cursor: pointer; }
 .linklike:hover { color: var(--accent); }
+
+/* Zespół: nagłówek sekcji jak w innych, imię i nazwisko przy zdjęciu */
+.team { align-items: center; }
+.team__name { font-size: clamp(1.35rem, 2.6vw, 2.1rem); line-height: 1.08; }
+
+/* ---------- Zaufali nam ---------- */
+.clients { border-top: 1px solid var(--line); }
+.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: clamp(16px, 2vw, 24px); }
+.logo-tile {
+  display: flex; align-items: center; justify-content: center;
+  height: 180px; padding: 28px 36px;
+  border: 1.5px solid var(--line); background: var(--paper);
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.logo-tile img { width: 100%; height: 100%; object-fit: contain; }
+.logo-tile:hover, .logo-tile:focus-visible { border-color: var(--ink); box-shadow: 0 12px 24px -16px rgba(0,0,0,.35); transform: translateY(-2px); }
+@media (max-width: 560px) { .logo-tile { height: 150px; } }
+
+/* Zaufali nam: tło jak Realizacje, ramki 150 × 150 */
+.clients { border-top: 0; }
+.logos { display: flex; flex-wrap: wrap; gap: 16px; }
+.logo-tile { width: 150px; height: 150px; padding: 18px; background: var(--paper); border-color: #e2dfd8; }
+@media (max-width: 560px) { .logo-tile { width: 150px; height: 150px; } }
+
+/* Kontakt: nazwa sekcji tej samej wielkości co w pozostałych sekcjach, kolor biały */
+#kontakt .eyebrow { font-size: 18px; color: var(--paper); }
+
+/* ---------- 10.12: treści ---------- */
+/* myślniki zamiast numerów w „Dlaczego to ważne” */
+.problems li .dash { color: var(--accent); font-family: var(--text); font-weight: 800; font-size: 20px; line-height: 1; }
+
+/* kontakt: lista powodów pod nagłówkiem */
+.contact__reasons { list-style: none; padding: 0; margin: 22px 0 36px; font-size: 18px; color: #d6d6d6; }
+.contact__reasons li { position: relative; padding: 6px 0 6px 30px; }
+.contact__reasons li::before { content: "—"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+
+/* kontakt: ikony social */
+.contact__direct .ico { display: inline-flex; width: 22px; height: 22px; color: #d6d6d6; }
+.contact__direct .ico svg { width: 100%; height: 100%; }
+.contact__direct li { align-items: center; }
+
+/* Kim jesteś: (opcjonalnie) obok przycisków */
+.chips { align-items: center; }
+.chips__opt { font-size: 14px; }
+
+/* ---------- justowanie bloków tekstu ---------- */
+main p, main li, .cookie-bar__txt {
+  text-align: justify;
+  hyphens: auto; -webkit-hyphens: auto;
+}
+/* elementy, które nie są blokami tekstu: zostają wyrównane do lewej */
+main .eyebrow, main .team__role, main .team__tags li, main .hero__facts strong,
+main .form__status, main .job__type, main .work-item__meta p, main .contact__direct li, main .logos li { text-align: left; hyphens: manual; }
+
+/* Bez dzielenia wyrazów przy przenoszeniu, justowanie zostaje */
+main p, main li, .cookie-bar__txt, .doc p, .doc li { hyphens: none; -webkit-hyphens: none; overflow-wrap: normal; word-break: normal; }
+
+/* 10.12: tekst do lewej (bez justowania) */
+main p, main li, .cookie-bar__txt, .doc p, .doc li { text-align: left; }
+
+/* Grubsze myślniki: belka w kolorze akcentu zamiast znaku „—” */
+.problems li .dash {
+  display: inline-block; flex: 0 0 auto;
+  width: 18px; height: 4px; background: var(--accent);
+  font-size: 0; line-height: 0; transform: translateY(-4px);
+}
+.contact__reasons li::before {
+  content: ""; top: 50%; width: 18px; height: 4px; margin-top: -2px;
+  background: var(--accent);
+}
+
+/* ---------- Realizacje: 2 rzędy × 3, galerie, tabelka ---------- */
+.work { row-gap: clamp(40px, 5vw, 56px); }
+.work-item { display: flex; flex-direction: column; min-width: 0; }
+
+.gallery { position: relative; aspect-ratio: 4 / 5; background: #e9e6df; overflow: hidden; }
+.gallery__track {
+  display: flex; height: 100%;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.gallery__track::-webkit-scrollbar { display: none; }
+.gallery__track:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.gallery__track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; scroll-snap-stop: always; }
+
+.gallery__btn {
+  position: absolute; top: 50%; z-index: 2;
+  width: 44px; height: 44px; margin-top: -22px;
+  display: grid; place-items: center;
+  background: rgba(255,255,255,.92); color: var(--ink);
+  border: 0; border-radius: 50%; cursor: pointer;
+  box-shadow: 0 6px 16px -6px rgba(0,0,0,.35);
+  opacity: 0; transition: opacity .25s, transform .25s, background .2s;
+}
+.gallery__btn svg { width: 18px; height: 18px; }
+.gallery__btn--prev { left: 12px; transform: translateX(-6px); }
+.gallery__btn--next { right: 12px; transform: translateX(6px); }
+.gallery__btn:hover { background: var(--accent); }
+.gallery__btn[disabled] { opacity: 0 !important; pointer-events: none; }
+
+.gallery__dots {
+  position: absolute; left: 0; right: 0; bottom: 14px; z-index: 2;
+  display: flex; justify-content: center; gap: 8px;
+  opacity: 0; transition: opacity .25s;
+}
+.gallery__dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 0 1px rgba(0,0,0,.15); cursor: pointer; transition: background .2s, transform .2s; }
+.gallery__dot.is-on { background: var(--paper); transform: scale(1.35); }
+/* kropki dostają większe pole kliknięcia */
+.gallery__dot { position: relative; }
+.gallery__dot::after { content: ""; position: absolute; inset: -10px; }
+
+.gallery:hover .gallery__btn, .gallery:focus-within .gallery__btn,
+.gallery:hover .gallery__dots, .gallery:focus-within .gallery__dots { opacity: 1; transform: none; }
+/* ekrany dotykowe: strzałki i kropki widoczne cały czas */
+@media (hover: none) { .gallery__btn, .gallery__dots { opacity: 1; transform: none; } }
+
+/* delikatna tabelka pod nazwą projektu */
+.work-item__meta h3 { font-size: 15px; margin-bottom: 12px; }
+.specs { margin: 0; border-top: 1px solid #dcd8cf; font-size: 13.5px; line-height: 1.5; }
+.specs > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #dcd8cf; }
+.specs dt { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #7a766d; padding-top: 2px; }
+.specs dd { margin: 0; color: #2b2b2b; min-height: 1.5em; }
+/* kropki na ciemnej „pigułce”, czytelne na jasnych i ciemnych zdjęciach */
+.gallery__dots { left: 50%; right: auto; transform: translateX(-50%); padding: 7px 10px; border-radius: 99px; background: rgba(13,13,13,.55); }
+.gallery__dot { background: rgba(255,255,255,.45); box-shadow: none; }
+.gallery__dot.is-on { background: var(--accent); }
+.gallery__dots { left: 0; right: 0; margin: 0 auto; width: max-content; transform: none; }
+/* kreseczki zamiast kropek */
+.gallery__dots { gap: 6px; padding: 8px 10px; }
+.gallery__dot { width: 18px; height: 3px; border-radius: 2px; transform: none; transition: background .2s, width .25s; }
+.gallery__dot.is-on { width: 28px; transform: none; background: var(--accent); }
+.specs > div { grid-template-columns: 112px minmax(0, 1fr); }
+.specs__steps { margin: 0; padding-left: 1.3em; }
+.specs__steps li { padding: 1px 0; }
+.specs__steps li::marker { color: #7a766d; font-weight: 600; }
+.gallery__track img { object-position: center 45%; }
+
+/* Realizacje 4–6: ukryte, dopóki są puste (placeholder). Wypełniona realizacja nie ma klasy work-item--todo i pojawia się sama. */
+.work-item--todo[data-realizacja="4"],
+.work-item--todo[data-realizacja="5"],
+.work-item--todo[data-realizacja="6"] { display: none; }
+.work-item__meta h3 { line-height: 1.3; margin-bottom: 4px; }
+.work-item__sub { margin: 0 0 12px; font-size: 13px; color: #7a766d; }
+.work-item__meta h3 + .specs { margin-top: 12px; }
+.work-item__meta .work-item__sub { font-size: 10.5px; line-height: 1.4; margin: 0 0 10px; color: #7a766d; }
+
+/* Realizacje: wspólne wiersze siatki (subgrid) – zdjęcia, nazwy i tabelki zaczynają się na tej samej wysokości */
+.work { row-gap: 0; }
+.work-item { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+.work-item__meta { display: contents; }
+.work-item__head { padding-top: 16px; }
+.work-item__head h3 { margin-bottom: 4px; }
+.work-item .specs { margin-top: 12px; margin-bottom: clamp(40px, 5vw, 56px); align-self: start; }

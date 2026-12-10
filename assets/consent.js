@@ -64,9 +64,9 @@
     banner.setAttribute('aria-live', 'polite');
     banner.setAttribute('aria-label', 'Zgoda na pliki cookies');
     banner.innerHTML =
-      '<p class="cookie-bar__txt"><strong>Cookies analityczne.</strong> Za Twoją zgodą używamy PostHog (serwery w UE), żeby sprawdzać, ' +
-      'które części strony są przydatne. Bez zgody strona działa tak samo, a dane analityczne nie są zbierane. ' +
-      '<a href="' + policyHref() + '">Szczegóły w polityce prywatności</a>.</p>' +
+      '<p class="cookie-bar__txt"><strong>Cookies analityczne.</strong> Za Twoją zgodą używamy PostHog (serwery w&nbsp;UE), żeby sprawdzać, ' +
+      'które części strony są przydatne. Bez zgody strona działa tak samo, a&nbsp;dane analityczne nie są zbierane. ' +
+      '<a&nbsp;href="' + policyHref() + '">Szczegóły w&nbsp;polityce prywatności</a>.</p>' +
       '<div class="cookie-bar__btns">' +
       '<button type="button" class="btn btn--accent" data-consent="granted">Akceptuję</button>' +
       '<button type="button" class="btn btn--ghost-light" data-consent="denied">Odrzucam</button>' +
