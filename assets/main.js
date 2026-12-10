@@ -362,3 +362,57 @@ function olgiEvent(e, p) { if (typeof window.olgiTrack === 'function') window.ol
 
   window.olgiThanks = { open: open, close: close };
 })();
+
+// Realizacje na telefonie: karty przesuwane w bok + wskaźnik
+(function () {
+  var work = document.querySelector('#realizacje .work');
+  if (!work) return;
+  var mq = window.matchMedia('(max-width: 560px)');
+  var nav = null, bars = [], items = [], count = null, used = false, ticking = false;
+
+  function visibleItems() {
+    return Array.prototype.filter.call(work.querySelectorAll('.work-item'), function (el) { return getComputedStyle(el).display !== 'none'; });
+  }
+  function current() {
+    var x = work.scrollLeft, best = 0, d = Infinity;
+    items.forEach(function (el, i) { var dd = Math.abs(el.offsetLeft - items[0].offsetLeft - x); if (dd < d) { d = dd; best = i; } });
+    return best;
+  }
+  function update() {
+    ticking = false;
+    if (!nav) return;
+    var max = work.scrollWidth - work.clientWidth;
+    var i = work.scrollLeft >= max - 4 ? items.length - 1 : current();
+    bars.forEach(function (b, n) { b.classList.toggle('is-on', n === i); b.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+    count.textContent = (i + 1) + ' / ' + items.length;
+  }
+  function go(i) {
+    var el = items[i]; if (!el) return;
+    work.scrollTo({ left: el.offsetLeft - items[0].offsetLeft, behavior: 'smooth' });
+  }
+  function build() {
+    items = visibleItems();
+    if (items.length < 2) return;
+    nav = document.createElement('div');
+    nav.className = 'work-nav';
+    var wrap = document.createElement('div'); wrap.className = 'work-nav__bars';
+    bars = items.map(function (el, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'work-nav__bar';
+      b.setAttribute('aria-label', 'Pokaż realizację ' + (i + 1));
+      b.addEventListener('click', function () { go(i); });
+      wrap.appendChild(b); return b;
+    });
+    count = document.createElement('span'); count.className = 'work-nav__count';
+    nav.appendChild(wrap); nav.appendChild(count);
+    work.parentNode.insertBefore(nav, work.nextSibling);
+    update();
+  }
+  work.addEventListener('scroll', function () {
+    if (!mq.matches) return;
+    if (!used && work.scrollLeft > 10) { used = true; olgiEvent('projects_swiped'); }
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  build();
+  window.addEventListener('resize', function () { if (nav) update(); });
+})();

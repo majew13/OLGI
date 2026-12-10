@@ -700,3 +700,26 @@ html.thanks-open { overflow: hidden; }
 .work-note dt { font-size: 8.5px; margin-bottom: 2px; }
 .work-note dd { font-size: 11.5px; white-space: nowrap; }
 @media (hover: none) { .work-note { padding: 10px 12px 8px; } .work-note dd { font-size: 11px; } }
+
+/* ---------- Realizacje na telefonie: karty przesuwane w bok ---------- */
+@media (max-width: 560px) {
+  .work {
+    display: flex; gap: 14px;
+    margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 4px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad);
+    scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  }
+  .work::-webkit-scrollbar { display: none; }
+  .work-item { flex: 0 0 86%; display: flex; flex-direction: column; grid-row: auto; scroll-snap-align: start; scroll-snap-stop: always; }
+  .work-item .specs { margin-bottom: 0; }
+  /* zdjęcia w karcie zmienia się strzałkami i kreseczkami; przesunięcie palcem przewija karty */
+  .work .gallery__track { overflow-x: hidden; touch-action: pan-y; }
+  .work .gallery__btn { width: 38px; height: 38px; margin-top: -19px; }
+  .work-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; }
+  .work-nav__bars { display: flex; gap: 6px; }
+  .work-nav__bar { position: relative; width: 22px; height: 3px; padding: 0; border: 0; background: #cfcac0; cursor: pointer; transition: width .25s, background .25s; }
+  .work-nav__bar::after { content: ""; position: absolute; inset: -12px -3px; }
+  .work-nav__bar.is-on { width: 36px; background: var(--ink); }
+  .work-nav__count { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #7a766d; }
+}
+@media (min-width: 561px) { .work-nav { display: none; } }
