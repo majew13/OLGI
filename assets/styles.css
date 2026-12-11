@@ -809,3 +809,13 @@ html.thanks-open { overflow: hidden; }
   .nav .btn { height: 46px; padding-top: 0; padding-bottom: 0; display: inline-flex; align-items: center; }
   .header__faq { width: 46px; height: 46px; flex-basis: 46px; font-size: 19px; }
 }
+
+/* ---------- Usługi: krótsze przypięcie i płynniejsze karteczki ---------- */
+.services-pin.pin-on { height: 200vh; }
+.notes .service {
+  transform: translate(0, -16px) rotate(calc(var(--r) * 2.5 + 1.5deg)) scale(1.025);
+  box-shadow: 0 22px 34px -18px rgba(0,0,0,.28);
+  transition: opacity .3s ease, transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease;
+  will-change: transform, opacity;
+}
+.notes .service::before { transform: rotate(-4deg) scaleX(.5); transition: opacity .2s ease .16s, transform .28s cubic-bezier(.22, 1, .36, 1) .16s; }

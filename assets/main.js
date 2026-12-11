@@ -80,8 +80,16 @@ function olgiEvent(e, p) { if (typeof window.olgiTrack === 'function') window.ol
 
   sec.classList.add('notes');
 
+  var shown = 0;
   function show(n) {
-    cards.forEach(function (c, i) { c.classList.toggle('is-on', i < n); });
+    // kilka karteczek naraz (szybkie przewinięcie) – przyklejają się jedna po drugiej, nie hurtem
+    cards.forEach(function (c, i) {
+      var on = i < n;
+      if (on && !c.classList.contains('is-on')) c.style.transitionDelay = Math.max(0, i - shown) * 70 + 'ms';
+      else if (!on) c.style.transitionDelay = '';
+      c.classList.toggle('is-on', on);
+    });
+    shown = n;
     if (n === cards.length && !allSeen) { allSeen = true; olgiEvent('services_all_revealed'); }
     dots.forEach(function (d, i) { d.classList.toggle('is-on', i < n); });
   }
@@ -91,8 +99,8 @@ function olgiEvent(e, p) { if (typeof window.olgiTrack === 'function') window.ol
     if (!sec.classList.contains('pin-on')) return;
     var total = sec.offsetHeight - window.innerHeight;
     var p = total > 0 ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / total)) : 1;
-    // 1. karteczka tuż po przypięciu, 6. przy ~80% – reszta to chwila na przeczytanie
-    var n = Math.max(0, Math.min(cards.length, Math.ceil((p - 0.03) / 0.8 * cards.length)));
+    // 1. karteczka od razu po przypięciu, 6. przy ~65% – reszta to krótka chwila na przeczytanie
+    var n = Math.max(0, Math.min(cards.length, Math.ceil((p + 0.02) / 0.65 * cards.length)));
     show(n);
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
