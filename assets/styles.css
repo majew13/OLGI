@@ -728,3 +728,84 @@ html.thanks-open { overflow: hidden; }
   .work { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; grid-template-rows: auto auto auto; column-gap: 14px; row-gap: 0; }
   .work-item { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
 }
+
+/* ---------- Realizacja 3: link LinkedIn na karteczce ---------- */
+.work-note dd { display: flex; align-items: center; gap: 5px; }
+.work-note__in { display: inline-grid; place-items: center; width: 15px; height: 15px; color: var(--ink); border-radius: 2px; flex: 0 0 auto; }
+.work-note__in svg { width: 12px; height: 12px; }
+.work-note__in:hover { color: #0a66c2; }
+.gallery:hover .work-note, .gallery:focus-within .work-note { pointer-events: auto; }
+@media (hover: none) { .work-note { pointer-events: auto; } }
+
+/* ---------- Modele współpracy ---------- */
+.models { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(14px, 2vw, 24px); }
+.model { border: 1px solid rgba(255,255,255,.14); padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; transition: border-color .2s, background .2s; }
+.model:hover { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.03); }
+.model__ico { width: 52px; height: 52px; display: grid; place-items: center; background: var(--accent); color: var(--ink); margin-bottom: 22px; }
+.model__ico svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.model h3 { font-family: "Druk Wide", sans-serif; text-transform: uppercase; font-size: clamp(0.95rem, 1.4vw, 1.15rem); margin: 0 0 12px; }
+.model p { color: #c9c9c9; font-size: 15px; line-height: 1.6; margin: 0; }
+.model .model__for { margin-top: auto; padding-top: 22px; color: var(--paper); font-size: 13px; font-weight: 600; display: flex; gap: 10px; align-items: baseline; }
+.model .model__for::before { content: ""; flex: 0 0 18px; height: 3px; background: var(--accent); transform: translateY(-3px); }
+.section-head .section-head__lead { max-width: 640px; }
+.section-cta { margin-top: clamp(40px, 5vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding-top: clamp(28px, 4vw, 40px); border-top: 1px solid var(--line); }
+.bg-ink .section-cta { border-top-color: rgba(255,255,255,.14); }
+.section-cta p { margin: 0; font-size: 18px; line-height: 1.5; }
+@media (max-width: 720px) { .models { grid-template-columns: 1fr; } .section-cta .btn { width: 100%; justify-content: center; } }
+
+/* ---------- FAQ ---------- */
+:root { interpolate-size: allow-keywords; }
+.faq { border-top: 1px solid var(--line); max-width: 900px; }
+.faq__item { border-bottom: 1px solid var(--line); }
+.faq__item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-weight: 600; font-size: 17px; line-height: 1.4; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.faq__item summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.faq__plus { position: relative; flex: 0 0 32px; height: 32px; border-radius: 50%; background: var(--soft); transition: background .2s, transform .3s; }
+.faq__plus::before, .faq__plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; background: var(--ink); transition: transform .3s; }
+.faq__plus::after { transform: rotate(90deg); }
+.faq__item[open] .faq__plus { background: var(--accent); transform: rotate(180deg); }
+.faq__item[open] .faq__plus::after { transform: rotate(0); }
+.faq__a p { margin: 0; padding: 0 56px 24px 0; color: var(--muted); font-size: 16px; line-height: 1.65; max-width: 72ch; }
+.faq__item::details-content { block-size: 0; overflow: clip; transition: block-size .35s ease, content-visibility .35s allow-discrete; }
+.faq__item[open]::details-content { block-size: auto; }
+@media (max-width: 560px) { .faq__item summary { font-size: 16px; padding: 18px 0; } .faq__a p { padding-right: 0; } }
+@media (prefers-reduced-motion: reduce) { .faq__item::details-content, .faq__plus, .faq__plus::after { transition: none; } }
+
+/* ---------- Nagłówek: zdania jedno pod drugim ---------- */
+.h-lines span { display: block; white-space: nowrap; }
+@media (max-width: 420px) { #wsp-h { font-size: 1.15rem; } }
+
+/* ---------- Menu: przycisk FAQ (?) ---------- */
+.header__in { gap: 10px; }
+.header__logo { margin-right: auto; }
+.header__faq {
+  display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px;
+  border: 2px solid var(--ink); color: var(--ink); text-decoration: none;
+  font-family: "Druk Wide", sans-serif; font-weight: 700; font-size: 17px; line-height: 1;
+  transition: background .15s, color .15s;
+}
+.header__faq span { transform: translateY(1px); }
+.header__faq:hover { background: var(--accent); }
+.header__faq:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 961px) { .nav { margin-right: 2px; } }
+@media (max-width: 960px) { .header__faq { order: 2; width: 38px; height: 38px; flex-basis: 38px; } .nav-toggle { order: 3; } }
+
+/* ---------- FAQ: kompaktowo, dwie kolumny ---------- */
+.faq { border-top: 0; max-width: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(24px, 4vw, 56px); align-items: start; }
+.faq__col { border-top: 1px solid var(--line); }
+.faq__item summary { padding: 13px 0; font-size: 15px; gap: 16px; }
+.faq__plus { flex: 0 0 26px; height: 26px; }
+.faq__plus::before, .faq__plus::after { width: 10px; margin-left: -5px; }
+.faq__a p { font-size: 14.5px; line-height: 1.6; padding: 0 40px 16px 0; }
+#faq .section-head { margin-bottom: clamp(28px, 4vw, 40px); }
+#faq .section-cta { margin-top: clamp(28px, 4vw, 40px); }
+@media (max-width: 760px) { .faq { grid-template-columns: 1fr; } .faq__col + .faq__col { border-top: 0; } }
+.model__ico svg[viewBox="0 0 24 24"] { width: 28px; height: 28px; stroke-width: 1.7; }
+@media (max-width: 360px) { #wsp-h { font-size: 1.02rem; } }
+@media (max-width: 340px) { #wsp-h { font-size: .96rem; } }
+/* przycisk ? tej samej wysokości co Kontakt (desktop) */
+@media (min-width: 961px) {
+  .nav .btn { height: 46px; padding-top: 0; padding-bottom: 0; display: inline-flex; align-items: center; }
+  .header__faq { width: 46px; height: 46px; flex-basis: 46px; font-size: 19px; }
+}

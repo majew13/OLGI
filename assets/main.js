@@ -181,7 +181,7 @@ function olgiEvent(e, p) { if (typeof window.olgiTrack === 'function') window.ol
       if (en.isIntersecting && !seen[id]) { seen[id] = true; olgiEvent('section_viewed', { section: id }); obs.unobserve(en.target); }
     });
   }, { threshold: 0.2 });
-  ['dla-kogo', 'uslugi', 'jak-pracujemy', 'realizacje', 'zespol', 'klienci', 'kontakt'].forEach(function (id) {
+  ['dla-kogo', 'uslugi', 'wspolpraca', 'jak-pracujemy', 'realizacje', 'zespol', 'klienci', 'faq', 'kontakt'].forEach(function (id) {
     var el = document.getElementById(id);
     if (!el) return;
     var target = id === 'uslugi' ? (el.querySelector('.section-head') || el) : el;
@@ -415,4 +415,13 @@ function olgiEvent(e, p) { if (typeof window.olgiTrack === 'function') window.ol
   }, { passive: true });
   build();
   window.addEventListener('resize', function () { if (nav) update(); });
+})();
+
+// FAQ: które pytania są otwierane
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.faq__item'), function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) olgiEvent('faq_opened', { question: d.querySelector('summary').textContent.trim() });
+    });
+  });
 })();
