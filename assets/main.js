@@ -169,7 +169,9 @@ function olgiEvent(e, p) { if (typeof window.olgiTrack === 'function') window.ol
     var a = e.target.closest('a');
     if (!a) return;
     var href = a.getAttribute('href') || '';
-    if (href === '#kontakt') olgiEvent('cta_click', { cta: a.textContent.trim(), location: where(a) });
+    if (a.hasAttribute('data-job')) olgiEvent('job_apply_click', { role: a.getAttribute('data-job'), location: 'podstrona_wspolpraca' });
+    else if (a.hasAttribute('data-partner')) olgiEvent('partner_click', { location: 'podstrona_wspolpraca' });
+    else if (href === '#kontakt' || href === './#kontakt') olgiEvent('cta_click', { cta: a.textContent.trim(), location: where(a) });
     else if (href.indexOf('mailto:') === 0) {
       var m = href.match(/subject=([^&]+)/);
       if (m) olgiEvent('job_apply_click', { role: decodeURIComponent(m[1]).split(' ')[0], location: where(a) });
@@ -214,6 +216,7 @@ function olgiEvent(e, p) { if (typeof window.olgiTrack === 'function') window.ol
   }
 
   logo.addEventListener('click', function (e) {
+    if ((logo.getAttribute('href') || '').charAt(0) !== '#') return; // podstrona: zwykłe przejście na stronę główną
     e.preventDefault();
     if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
     stop();
@@ -431,5 +434,38 @@ function olgiEvent(e, p) { if (typeof window.olgiTrack === 'function') window.ol
     d.addEventListener('toggle', function () {
       if (d.open) olgiEvent('faq_opened', { question: d.querySelector('summary').textContent.trim() });
     });
+  });
+})();
+
+// Menu: rozwijana lista „Zespół”
+(function () {
+  var dds = document.querySelectorAll('.nav__dd');
+  if (!dds.length) return;
+  function closeAll(except) {
+    Array.prototype.forEach.call(dds, function (d) {
+      if (d === except) return;
+      d.classList.remove('is-open');
+      d.querySelector('.nav__ddbtn').setAttribute('aria-expanded', 'false');
+    });
+  }
+  Array.prototype.forEach.call(dds, function (d) {
+    var btn = d.querySelector('.nav__ddbtn');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !d.classList.contains('is-open');
+      closeAll(d);
+      d.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) olgiEvent('nav_dropdown_opened', { menu: btn.textContent.trim() });
+    });
+    d.querySelector('.nav__sub').addEventListener('click', function (e) { if (e.target.closest('a')) closeAll(); });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.nav__dd')) closeAll(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var open = document.querySelector('.nav__dd.is-open');
+      closeAll();
+      if (open) open.querySelector('.nav__ddbtn').focus();
+    }
   });
 })();

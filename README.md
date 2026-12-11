@@ -108,3 +108,8 @@ Jeśli zdjęcie ma inne proporcje niż 4:5 i kadr ucina produkt, dodaj do `<img>
 - Realizacje: uzupełnić projekty 3–6 (instrukcja wyżej).
 - Dane firmy (nazwa działalności, NIP) w polityce prywatności, gdy będą dostępne.
 - Licencja Druk Wide: font komercyjny (Commercial Type), wymaga licencji webowej.
+
+## Podstrona Współpraca (wspolpraca.html)
+- Ogłoszenia „Szukamy ludzi do współpracy” (przyciski „Zgłoś się” → `./#kontakt`) i sekcja „Szukamy firm do współpracy” (przycisk mailto z tematem „Współpraca partnerska”).
+- Wejście z menu: „Zespół” → „Współpraca”. Nagłówek i stopka są kopią ze strony głównej – zmiany w menu wprowadzaj w obu plikach.
+- Zdarzenia PostHog: `job_apply_click` (role), `partner_click`, `nav_dropdown_opened`.
