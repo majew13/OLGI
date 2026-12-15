@@ -102,32 +102,113 @@
     document.head.appendChild(cssLink);
   }
 
-  // ---------- A. czapka na logo ----------
+  var uid = 0;
+  function svgEl(markup, cls, parent) {
+    var wrap = el('span', cls, parent);
+    wrap.innerHTML = markup;
+    var svg = wrap.firstChild;
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    return wrap;
+  }
+  // pojawienie się elementu na ekranie (jednorazowo)
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add(NS + '-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 }) : null;
+  function reveal(node) { if (io && !reduce.matches) io.observe(node); else node.classList.add(NS + '-in'); }
+
+  // ---------- A. czapka na logo (bryła, kołyszący się pompon, podskok po najechaniu) ----------
+  var HAT = '<svg viewBox="0 0 70 56">' +
+    '<defs>' +
+      '<linearGradient id="#ID-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef5a4c"/><stop offset=".55" stop-color="#c8302c"/><stop offset="1" stop-color="#8f1d1f"/></linearGradient>' +
+      '<radialGradient id="#ID-f" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1f3f6"/><stop offset="1" stop-color="#cfd9e3"/></radialGradient>' +
+      '<radialGradient id="#ID-s" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
+    '</defs>' +
+    '<ellipse cx="25" cy="49" rx="22" ry="4.5" fill="url(#ID-s)"/>' +
+    '<path fill="url(#ID-r)" d="M9 41C10 27 18 14 31 9c10-4 20-2 26 5 3 4 3 8 2 11-4-4-9-6-14-4-7 3-10 10-10 20z"/>' +
+    '<path fill="#fff" opacity=".28" d="M14 33c3-10 9-17 17-21 4-2 9-2 12-1-8 1-15 7-20 16-2 3-5 5-9 6z"/>' +
+    '<path fill="#6e1416" opacity=".35" d="M35 41c0-8 3-14 9-17 4-2 9-1 12 2-4-1-8 0-10 2-5 3-7 8-7 13z"/>' +
+    '<path fill="url(#ID-f)" d="M7 37.5c1.6-2.2 4.2-1.8 5.6-.6 1.4-2 4.4-2 5.8-.3 1.5-1.8 4.6-1.8 6 0 1.5-1.7 4.5-1.6 5.8.2 1.6-1.6 4.4-1.3 5.6.6 2.4-.4 4.4 1.4 4.2 3.8 1.6 1.4 1.4 4-.4 5.2.6 2.2-1.2 4.2-3.4 4-1.2 1.8-4 2-5.4.6-1.4 1.6-4.2 1.6-5.6 0-1.5 1.5-4.3 1.5-5.8-.1-1.5 1.5-4.3 1.4-5.6-.4-2.4.4-4.4-1.6-4-3.8-1.8-1.2-2-3.8-.4-5.2-.3-1.8.6-3.4 2-4z"/>' +
+    '<path fill="#fff" opacity=".8" d="M10 39.5c4-1.4 20-1.8 29-.4-8-.4-20 .2-29 .4z"/>' +
+    '<g class="' + NS + '-pompom">' +
+      '<circle cx="60" cy="27" r="6.6" fill="url(#ID-f)"/>' +
+      '<circle cx="56.6" cy="24.6" r="3.2" fill="url(#ID-f)"/><circle cx="63.6" cy="24.2" r="3" fill="url(#ID-f)"/><circle cx="64.4" cy="29.8" r="3" fill="url(#ID-f)"/><circle cx="57" cy="30.6" r="3" fill="url(#ID-f)"/>' +
+      '<ellipse cx="58" cy="24.4" rx="2.2" ry="1.4" fill="#fff"/>' +
+    '</g></svg>';
   function addHat() {
     Array.prototype.forEach.call(document.querySelectorAll('.header .header__logo'), function (logo) {
       if (logo.querySelector('.' + NS + '-hat')) return;
       host(logo);
-      el('span', NS + '-hat', logo);
+      var id = NS + '-h' + (++uid);
+      svgEl(HAT.replace(/#ID/g, '#' + id).replace(/id="#/g, 'id="'), NS + '-hat', logo);
     });
   }
 
-  // ---------- B. śnieg na przyciskach CTA ----------
+  // ---------- B. śnieg na przyciskach CTA (gruba czapa, sople, osiadanie, iskierki) ----------
   var CTA = [
     '.header .nav > .btn',                      // Kontakt w menu
     '.hero__cta .btn:not(.btn--ghost)',         // główne CTA w hero
     '.section-cta .btn',                        // CTA pod modelami współpracy i FAQ
     '.partners__body .btn'                      // podstrona Współpraca
   ].join(',');
+  function snowSvg(w, seed) {
+    var r = seed, H = 18;
+    function rnd() { r = (r * 9301 + 49297) % 233280; return r / 233280; }
+    var id = NS + '-s' + (++uid);
+    // górna krawędź: miękkie kopczyki; dolna: nieregularny brzeg z 2–3 soplami
+    var d = 'M0 9', x = 0;
+    while (x < w) {
+      var bw = 16 + rnd() * 22, nx = Math.min(w, x + bw), h = 3 + rnd() * 4.5;
+      d += ' C' + (x + bw * .2).toFixed(1) + ' ' + (8 - h).toFixed(1) + ' ' + (nx - bw * .2).toFixed(1) + ' ' + (8 - h).toFixed(1) + ' ' + nx.toFixed(1) + ' ' + (7.5 + rnd() * 2).toFixed(1);
+      x = nx;
+    }
+    d += ' L' + w + ' 12.5';
+    var icicles = [], k = 2 + Math.floor(rnd() * 2);
+    for (var j = 0; j < k; j++) icicles.push(w * (.18 + .64 * (j + rnd() * .6) / k));
+    x = w;
+    while (x > 0) {
+      var sw = 10 + rnd() * 18, px = Math.max(0, x - sw), y = 12.6 + rnd() * 1.8;
+      d += ' C' + (x - sw * .25).toFixed(1) + ' ' + (y + 1.6).toFixed(1) + ' ' + (px + sw * .25).toFixed(1) + ' ' + (y + 1.6).toFixed(1) + ' ' + px.toFixed(1) + ' ' + (12 + rnd()).toFixed(1);
+      x = px;
+    }
+    d += ' Z';
+    var ice = icicles.map(function (ix) {
+      var len = 4 + rnd() * 4;
+      return '<path d="M' + (ix - 2.2).toFixed(1) + ' 12.6Q' + ix.toFixed(1) + ' ' + (13 + len).toFixed(1) + ' ' + (ix + .2).toFixed(1) + ' ' + (13.2 + len).toFixed(1) + 'Q' + (ix + .6).toFixed(1) + ' ' + (13 + len * .5).toFixed(1) + ' ' + (ix + 2.2).toFixed(1) + ' 12.6Z" fill="url(#' + id + 'i)"/>' +
+        '<path d="M' + (ix - .9).toFixed(1) + ' 13.4L' + (ix - .3).toFixed(1) + ' ' + (12.8 + len * .7).toFixed(1) + '" stroke="#fff" stroke-width=".7" stroke-linecap="round" opacity=".9"/>';
+    }).join('');
+    return '<svg viewBox="0 0 ' + w + ' ' + (H + 6) + '" width="' + w + '" height="' + (H + 6) + '">' +
+      '<defs><linearGradient id="' + id + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f4f8fb"/><stop offset="1" stop-color="#d6e3ee"/></linearGradient>' +
+      '<linearGradient id="' + id + 'i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef5fb"/><stop offset="1" stop-color="#a9c7de" stop-opacity=".35"/></linearGradient></defs>' +
+      '<path d="' + d + '" fill="#5d7a92" opacity=".22" transform="translate(0 1.6)"/>' +
+      ice +
+      '<path d="' + d + '" fill="url(#' + id + 'g)" stroke="#cbd9e5" stroke-width=".8"/>' +
+      '<path d="M4 7.6C' + (w * .3).toFixed(0) + ' 4.6 ' + (w * .55).toFixed(0) + ' 6 ' + (w - 6) + ' 5.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".95"/>' +
+      '</svg>';
+  }
   function addButtonSnow() {
-    Array.prototype.forEach.call(document.querySelectorAll(CTA), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll(CTA), function (b, i) {
       if (b.closest('.cookie-bar, form, .thanks')) return; // nigdy cookies, formularze i popup
-      if (b.querySelector('.' + NS + '-snowcap')) return;
+      var w = Math.round(b.offsetWidth) + 8;
+      var old = b.querySelector('.' + NS + '-snowcap');
+      if (old) {
+        if (+old.getAttribute('data-w') === w) return;  // szerokość bez zmian – nic nie rób
+        old.parentNode.removeChild(old);                // przycisk zmienił szerokość – dopasuj śnieg
+      }
+      if (w < 40) return;
       host(b);
-      el('span', NS + '-snowcap', b);
+      var cap = svgEl(snowSvg(w, 17 + i * 31 + w), NS + '-snowcap', b);
+      cap.setAttribute('data-w', w);
+      if (old) cap.style.animation = 'none';           // po zmianie rozmiaru bez ponownego „osiadania”
+      cap.style.setProperty('--sd', (0.25 + i * 0.12).toFixed(2) + 's');
+      for (var s = 0; s < 3; s++) {
+        var sp = el('i', NS + '-spark', cap);
+        sp.style.cssText = 'left:' + (18 + s * 30 + Math.random() * 10).toFixed(0) + '%;--sdl:' + (s * 0.12).toFixed(2) + 's';
+      }
     });
   }
 
-  // ---------- C. szron ----------
+  // ---------- C. szron (miękka mgiełka, rośnie od narożnika, pojedyncze iskierki) ----------
   function addFrost() {
     var targets = [];
     var hero = document.querySelector('main .hero, main .page-hero');
@@ -140,42 +221,58 @@
       s.classList.add(NS + '-isolate');
       var dark = s.classList.contains('bg-ink');
       t[1].forEach(function (corner) {
-        el('span', NS + '-frost ' + NS + '-frost--' + corner + (dark ? ' ' + NS + '-frost--dark' : ''), s);
+        var f = el('span', NS + '-frost ' + NS + '-frost--' + corner + (dark ? ' ' + NS + '-frost--dark' : ''), s);
+        el('span', NS + '-frost__mist', f);
+        [[14, 22], [34, 12], [22, 44], [52, 26]].forEach(function (p, k) {
+          var sp = el('i', NS + '-glint', f);
+          sp.style.cssText = 'left:' + p[0] + '%;top:' + p[1] + '%;--gd:' + (5 + k * 1.7).toFixed(1) + 's;--gdl:' + (k * 1.9 + Math.random()).toFixed(1) + 's;--gs:' + (0.7 + Math.random() * 0.6).toFixed(2);
+        });
+        reveal(f);
       });
     });
   }
 
-  // ---------- D. lampki ----------
-  var COLORS = ['#d24b45', '#3d9a68', '#4a7fd4', '#f2c25c'];
+  // ---------- D. lampki (szkło, poświata, światło na tle, zapalanie po kolei, kołysanie, fala) ----------
+  var COLORS = [['#ff6b5e', '#d23a33', '#8e1c1a'], ['#6fe0a0', '#2f9a62', '#155c38'], ['#7fb2ff', '#3f74d6', '#1d3f86'], ['#ffe39a', '#f0b93f', '#a8741a']];
   function garlandSvg(width) {
     var narrow = width < 600;
-    var gap = narrow ? 46 : 64;
+    var gap = narrow ? 48 : 66;
     var n = Math.max(6, Math.round(width / gap));
-    var step = width / n, H = 30, wire = '', bulbs = '';
-    var svgns = 'http://www.w3.org/2000/svg';
+    var step = width / n, H = 44, wire = '', bulbs = '';
+    var id = NS + '-l' + (++uid);
     for (var i = 0; i <= n; i++) {
       var x = i * step;
       if (i === 0) wire += 'M' + x.toFixed(1) + ' 3';
-      else wire += ' Q' + (x - step / 2).toFixed(1) + ' 13 ' + x.toFixed(1) + ' 3';
+      else wire += ' Q' + (x - step / 2).toFixed(1) + ' 14 ' + x.toFixed(1) + ' 3';
       if (i < n) {
-        var bx = x + step / 2, by = 8.2, c = COLORS[i % COLORS.length], rot = (i % 2 ? 1 : -1) * rand(6, 16);
-        var dur = rand(3.2, 6.4).toFixed(2), delay = (-rand(0, 6)).toFixed(2);
-        bulbs += '<g class="' + NS + '-bulb" style="--d:' + dur + 's;--dl:' + delay + 's" transform="translate(' + bx.toFixed(1) + ' ' + by + ') rotate(' + rot.toFixed(1) + ')">' +
-          '<circle class="' + NS + '-glow" cx="0" cy="9" r="11" fill="url(#' + NS + '-g' + (i % COLORS.length) + ')"/>' +
-          '<rect x="-2" y="0" width="4" height="4" rx="1" fill="#3a3a3a"/>' +
-          '<ellipse class="' + NS + '-lamp" cx="0" cy="9" rx="3.4" ry="5.2" fill="' + c + '"/>' +
-          '<ellipse cx="-1.1" cy="7.2" rx=".9" ry="1.8" fill="#fff" opacity=".55"/></g>';
+        var bx = x + step / 2, by = 8.6, c = i % COLORS.length, rot = (i % 2 ? 1 : -1) * rand(5, 12);
+        var dur = rand(3.6, 6.8).toFixed(2), delay = (-rand(0, 6)).toFixed(2), sway = rand(3.2, 5).toFixed(2), swdl = (-rand(0, 5)).toFixed(2);
+        bulbs += '<g class="' + NS + '-bulb" style="--i:' + i + ';--d:' + dur + 's;--dl:' + delay + 's;--sw:' + sway + 's;--swdl:' + swdl + 's" transform="translate(' + bx.toFixed(1) + ' ' + by + ') rotate(' + rot.toFixed(1) + ')">' +
+          '<ellipse class="' + NS + '-spill" cx="0" cy="24" rx="15" ry="6" fill="url(#' + id + 'p' + c + ')"/>' +
+          '<circle class="' + NS + '-glow" cx="0" cy="10.5" r="17" fill="url(#' + id + 'g' + c + ')"/>' +
+          '<circle class="' + NS + '-flash" cx="0" cy="10.5" r="12" fill="url(#' + id + 'g' + c + ')"/>' +
+          '<g class="' + NS + '-sway">' +
+            '<rect x="-2.6" y="0" width="5.2" height="4.6" rx="1.2" fill="url(#' + id + 'm)"/>' +
+            '<path class="' + NS + '-lamp" d="M0 3.6C3.8 3.6 4.6 8.6 4.2 11.6 3.8 15.2 1.8 17.6 0 17.6-1.8 17.6-3.8 15.2-4.2 11.6-4.6 8.6-3.8 3.6 0 3.6z" fill="url(#' + id + 'b' + c + ')"/>' +
+            '<ellipse cx="-1.5" cy="8.4" rx="1.1" ry="2.6" fill="#fff" opacity=".75" transform="rotate(12 -1.5 8.4)"/>' +
+            '<circle cx="1.6" cy="14.4" r=".7" fill="#fff" opacity=".45"/>' +
+          '</g></g>';
       }
     }
-    var defs = '<defs>' + COLORS.map(function (c, k) {
-      return '<radialGradient id="' + NS + '-g' + k + '"><stop offset="0" stop-color="' + c + '" stop-opacity=".55"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>';
-    }).join('') + '</defs>';
-    var svg = document.createElementNS(svgns, 'svg');
+    var defs = '<defs><linearGradient id="' + id + 'm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b5b5b"/><stop offset=".45" stop-color="#d8d8d8"/><stop offset="1" stop-color="#3c3c3c"/></linearGradient>' +
+      COLORS.map(function (c, k) {
+        return '<radialGradient id="' + id + 'b' + k + '" cx=".38" cy=".38" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="' + c[0] + '"/><stop offset=".7" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></radialGradient>' +
+          '<radialGradient id="' + id + 'g' + k + '"><stop offset="0" stop-color="' + c[0] + '" stop-opacity=".75"/><stop offset=".4" stop-color="' + c[1] + '" stop-opacity=".28"/><stop offset="1" stop-color="' + c[1] + '" stop-opacity="0"/></radialGradient>' +
+          '<radialGradient id="' + id + 'p' + k + '"><stop offset="0" stop-color="' + c[0] + '" stop-opacity=".45"/><stop offset="1" stop-color="' + c[0] + '" stop-opacity="0"/></radialGradient>';
+      }).join('') + '</defs>';
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 ' + width.toFixed(0) + ' ' + H);
     svg.setAttribute('width', width.toFixed(0));
     svg.setAttribute('height', H);
     svg.setAttribute('focusable', 'false');
-    svg.innerHTML = defs + '<path d="' + wire + '" fill="none" stroke="#5c5c5c" stroke-width="1.2" stroke-opacity=".75"/>' + bulbs;
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = defs + '<path d="' + wire + '" fill="none" stroke="#3f4a3f" stroke-width="1.4" stroke-opacity=".8"/>' +
+      '<path d="' + wire + '" fill="none" stroke="#fff" stroke-width=".5" stroke-opacity=".18" transform="translate(0 -.5)"/>' + bulbs;
     return svg;
   }
   function lightTargets() {
@@ -187,9 +284,11 @@
   function addLights() {
     lightTargets().forEach(function (s) {
       var g = s.querySelector(':scope > .' + NS + '-lights');
+      var fresh = !g;
       if (!g) { host(s); g = el('div', NS + '-lights', s); }
       g.innerHTML = '';
       g.appendChild(garlandSvg(Math.max(320, s.clientWidth || document.documentElement.clientWidth)));
+      if (fresh) reveal(g);
     });
     if (!CHRISTMAS_CONFIG.animation.lights) document.documentElement.classList.add(NS + '-static');
   }
@@ -232,14 +331,15 @@
     document.documentElement.classList.remove(NS, NS + '-static');
     Array.prototype.forEach.call(document.querySelectorAll('[data-' + NS + ']'), function (n) { n.parentNode && n.parentNode.removeChild(n); });
     Array.prototype.forEach.call(document.querySelectorAll('.' + NS + '-host'), function (n) { n.classList.remove(NS + '-host', NS + '-isolate'); });
+    if (io) io.disconnect();
     cssLink = null;
   }
   function sync() { if (shouldBeActive()) activate(); else deactivate(); }
 
   function onResize() {
-    if (!active || !dec.christmasLights) return;
+    if (!active) return;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(addLights, 200);
+    resizeTimer = setTimeout(function () { addLights(); if (dec.buttonSnow) addButtonSnow(); }, 200);
   }
 
   function start() {

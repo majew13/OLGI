@@ -121,4 +121,5 @@ Automatycznie co roku 20.12 00:00 – 27.12 23:59 (Europe/Warsaw). Tylko warstwa
   - `decorations.*` – włączanie/wyłączanie czapki, śniegu na przyciskach, szronu, lampek, padającego śniegu.
   - `snowfall` wymaga `decorations.snowfall: true` **i** `animation.snowfall: true`.
 - Podgląd: `https://olgi.pl/?seasonal=christmas`, porównanie: `https://olgi.pl/?seasonal=off` (nic nie jest zapisywane).
+- Grafiki: `graphics/frost.svg` (szron), `graphics/sparkle.svg` (iskierki). Czapka, śnieg na przyciskach i lampki są rysowane w skrypcie (SVG dopasowane do szerokości).
 - Usunięcie: skasuj folder `assets/seasonal/` i linię `<script src="assets/seasonal/christmas/christmas.js" defer></script>` (oraz komentarz nad nią) w `index.html`, `wspolpraca.html`, `polityka-prywatnosci.html`.
